@@ -1,4 +1,5 @@
 """Small colour helpers; every foreground this tool emits is measured, not assumed."""
+import colorsys
 import re
 
 HEX = re.compile(r"^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$")
@@ -74,3 +75,9 @@ def on(background):
     return max(("#FFFFFF", "#0F172A"), key=lambda c: contrast(c, background)) \
         if max(contrast("#FFFFFF", background), contrast("#0F172A", background)) >= 4.5 \
         else max(("#FFFFFF", "#000000"), key=lambda c: contrast(c, background))
+
+
+def tint(value, lightness):
+    """A pale version of the same hue. Mixing with white greys a deep colour; this keeps it clean."""
+    h, _, s = colorsys.rgb_to_hls(*(int(solid(value, "#FFFFFF")[i:i + 2], 16) / 255 for i in (1, 3, 5)))
+    return "#" + "".join(f"{round(c * 255):02X}" for c in colorsys.hls_to_rgb(h, lightness, min(s, .55)))

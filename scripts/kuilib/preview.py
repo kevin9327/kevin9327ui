@@ -15,16 +15,18 @@ h1,h2,h3,p{margin:0}.t-display{font:var(--weight-display) var(--text-display)/va
 .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.sw div{border-radius:var(--radius-md);padding:12px;min-height:76px;border:1px solid var(--color-border);display:flex;flex-direction:column;justify-content:space-between;font:500 13px/1.4 var(--font-body)}
 .btn{font:600 var(--text-label)/1.2 var(--font-body);border-radius:var(--radius-md);border:1px solid transparent;padding:VAR_PAD;min-height:VAR_H;cursor:pointer;transition:background var(--motion-fast),transform var(--motion-fast);white-space:nowrap}
 .btn:active{transform:scale(.98)}.p{background:var(--color-primary);color:var(--color-on-primary)}.p:hover{background:var(--color-primary-hover)}.p:active{background:var(--color-primary-pressed)}
-.s{background:var(--color-surface);color:var(--color-foreground);border-color:var(--color-border-strong)}.s:hover{background:var(--color-muted)}
+.s{background:var(--fill-control);color:var(--color-foreground);border-color:var(--line-control)}.card .s{background:var(--fill-nested)}.s:hover,.card .s:hover{background:var(--color-primary-soft)}
 .d{background:var(--color-error);color:var(--color-on-error)}.btn:disabled{background:var(--color-disabled);color:var(--color-on-disabled);cursor:not-allowed}
 .badge.none{background:var(--color-muted);color:var(--color-muted-foreground)}.badge{font:600 var(--text-caption)/1.5 var(--font-body);padding:2px 10px;border-radius:999px;white-space:nowrap}
 .success{background:var(--color-success-soft);color:var(--color-on-success-soft)}.warning{background:var(--color-warning-soft);color:var(--color-on-warning-soft)}
 .error{background:var(--color-error-soft);color:var(--color-on-error-soft)}.info{background:var(--color-info-soft);color:var(--color-on-info-soft)}
-.card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-lg);box-shadow:var(--shadow-1)}
+.card{background:var(--fill-card);border:1px solid var(--line-card);border-radius:var(--radius-lg);padding:var(--space-lg)}
+.feel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 56px;align-items:end;padding:clamp(28px,5vw,56px);border-radius:calc(var(--radius-lg)*1.2);background:var(--color-primary);color:var(--color-on-primary);margin-bottom:24px}.feel p{max-width:34em}.feel .t-display{text-wrap:balance}.feel p+p{margin-top:16px}
+.earliest{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-primary-soft);color:var(--color-on-primary-soft)}
 label{display:block;font:600 var(--text-body-sm)/1.4 var(--font-body);margin-bottom:6px}
 input,select{width:100%;font:400 var(--text-body)/1.4 var(--font-body);min-height:VAR_H;padding:0 14px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface);color:var(--color-foreground)}
 input.bad{border:2px solid var(--color-error)}.msg{color:var(--color-on-error-soft);font-size:var(--text-body-sm);margin-top:6px}
-.frame{border:1px solid var(--color-border-strong);border-radius:var(--radius-lg);overflow:hidden;background:var(--color-background)}
+.frame{border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden;background:var(--color-background)}
 .app{display:grid;grid-template-columns:200px 1fr;min-height:420px}.side{background:var(--color-surface);border-right:1px solid var(--color-border);padding:16px 12px}
 .side a{display:block;padding:9px 12px;border-radius:var(--radius-md);color:var(--color-muted-foreground);text-decoration:none;font-size:var(--text-body-sm);margin-bottom:2px}.side a.on{background:var(--color-muted);color:var(--color-foreground);font-weight:600}
 .work{padding:20px;min-width:0}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}.kpis .card,.tight{padding:14px}
@@ -32,12 +34,12 @@ input.bad{border:2px solid var(--color-error)}.msg{color:var(--color-on-error-so
 table{width:100%;border-collapse:collapse;font-size:var(--text-body-sm)}th{font:600 var(--text-caption)/1.5 var(--font-body);text-align:left;background:var(--color-muted);color:var(--color-muted-foreground)}th,td{padding:9px 12px;border-bottom:1px solid var(--color-border)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .phone{width:360px;max-width:100%;height:640px;display:flex;flex-direction:column;border-radius:28px}.scroll{flex:1;overflow:auto;padding:16px;display:grid;gap:12px;align-content:start}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--color-border);background:var(--color-surface)}.tabs span{padding:12px 0 14px;text-align:center;font-size:12px;color:var(--color-muted-foreground)}.tabs .on{color:var(--color-link);font-weight:700}
-.bub{max-width:75%;padding:10px 14px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-border);justify-self:start}.bub.me{justify-self:end;background:var(--color-primary);color:var(--color-on-primary);border:0}
+.bub{max-width:75%;padding:10px 14px;border-radius:var(--radius-lg);background:var(--fill-card);border:1px solid var(--line-card);justify-self:start}.bub.me{justify-self:end;background:var(--color-primary);color:var(--color-on-primary);border:0}
 .kiosk{width:540px;max-width:100%;aspect-ratio:9/16;overflow:hidden}.kiosk>div{width:1080px;height:1920px;transform:scale(.5);transform-origin:0 0;display:flex;flex-direction:column;padding:96px 72px;gap:56px}
-.kiosk p:not([class]){font-size:var(--text-body-lg)}.choices{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;grid-auto-rows:1fr;max-height:1100px;margin-top:auto}.choice{min-height:280px;border-radius:var(--radius-lg);border:3px solid var(--color-border-strong);background:var(--color-surface);color:inherit;font:var(--weight-h1) var(--text-h1)/1.3 var(--font-heading);padding:40px;display:flex;align-items:flex-end;text-align:left;cursor:pointer}.choice.on{background:var(--color-primary);color:var(--color-on-primary);border-color:var(--color-primary)}
+.kiosk p:not([class]){font-size:var(--text-body-lg)}.choices{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;grid-auto-rows:1fr;max-height:1100px;margin-top:auto}.choice{min-height:280px;border-radius:var(--radius-lg);border:3px solid var(--line-control);background:var(--fill-control);color:inherit;font:var(--weight-h1) var(--text-h1)/1.3 var(--font-heading);padding:40px;display:flex;align-items:flex-end;text-align:left;cursor:pointer}.choice.on{background:var(--color-primary);color:var(--color-on-primary);border-color:var(--color-primary)}
 .kiosk .foot{display:grid;grid-template-columns:1fr 2fr;gap:24px}.bar{height:16px;border-radius:99px;background:var(--color-muted);overflow:hidden}.bar i{display:block;height:100%;width:33%;background:var(--color-primary)}
-.land{padding:clamp(32px,6vw,80px) clamp(20px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px;align-items:center}.ph{min-height:260px;border-radius:var(--radius-lg);background:var(--color-muted);border:1px solid var(--color-border);display:grid;place-items:center;color:var(--color-muted-foreground);padding:20px;text-align:center}
-.map{display:grid;grid-template-columns:minmax(200px,300px) 1fr;min-height:400px}.sk{height:14px;border-radius:6px;background:var(--color-muted);margin:10px 0}
+.land{padding:clamp(32px,6vw,80px) clamp(20px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px;align-items:center}.ph{min-height:260px;border-radius:var(--radius-lg);background:var(--color-primary-soft);display:grid;place-items:center;color:var(--color-on-primary-soft);padding:20px;text-align:center}
+.map{display:grid;grid-template-columns:minmax(200px,300px) 1fr;min-height:400px}.sk{height:14px;border-radius:6px;background:var(--color-muted);margin:10px 0}.card .sk{background:var(--color-border)}
 .form{max-width:640px;margin:0 auto;padding:32px 24px;display:grid;gap:18px}.wrap{overflow-x:auto}
 @media(max-width:720px){.app,.map{grid-template-columns:1fr}.side{display:none}.top{flex-direction:column}}
 """
@@ -110,6 +112,9 @@ def html(d):
              ("muted", "muted-foreground"), ("success", "on-success"), ("warning", "on-warning"), ("error", "on-error"), ("info", "on-info"))
     swatches = "".join(f'<div style="background:var(--color-{b});color:var(--color-{f})"><span>{b}</span><span>{col[b]}</span></div>' for b, f in pairs)
     sketches = []
+    m, i = d["direction"], 0 if ko else 1
+    feel = (f'<section class="feel"><p class="t-display">{h(m["tone"][i])}</p><div><p><b>{L("기억에 남을 한 가지", "The one memorable thing")}</b><br>{h(m["signature"][i])}</p>'
+            f'<p><b>{L("그림", "Imagery")}</b><br>{h(m["imagery"][i])}</p></div></section>')
     for screen in d["screens"]:
         title, body = _sketch(screen, d)
         sketches.append(f'<section class="block"><h2 class="t-h2">{title}</h2>{body}</section>')
@@ -118,9 +123,9 @@ def html(d):
     return f"""<!doctype html>
 <html lang="{'ko' if ko else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(d['name'])}</title>
 <style>{tokens_css(d)}{css}</style></head><body><main>
-<div class="top"><div><h1 class="t-h2">{h(d['name'])}</h1><p class="dim" style="margin-top:8px">{h(d['product']['name'])} / {h(d['raw']['style']['name'])}. {L('숫자와 이름은 모두 예시입니다.', 'All names and figures are samples.')}</p></div>
+<div class="top"><div><h1 class="t-h2">{h(d['name'])}</h1><p class="dim" style="margin-top:8px">{h(d['product']['name'])} / {h(m['ko'] if ko else m['en'])}. {L('숫자와 이름은 모두 예시입니다.', 'All names and figures are samples.')}</p></div>
 <button class="btn s" onclick="document.documentElement.toggleAttribute('data-theme')||0;var r=document.documentElement;r.hasAttribute('data-theme')&&r.setAttribute('data-theme','{other}')">{L('밝게 / 어둡게', 'Light / dark')}</button></div>
-<div class="sw">{swatches}</div>
+{feel}<div class="sw">{swatches}</div>
 <section class="block"><h2 class="t-h2">{L('글자', 'Type')}</h2>{scale}</section>
 <section class="block"><h2 class="t-h2">{L('버튼과 상태', 'Controls and states')}</h2><div class="row"><button class="btn p">{L('저장하기', 'Save')}</button><button class="btn s">{L('취소', 'Cancel')}</button><button class="btn d">{L('삭제하기', 'Delete')}</button><button class="btn" disabled>{L('저장 중', 'Saving')}</button><span class="badge success">{L('완료', 'Done')}</span><span class="badge warning">{L('주의', 'Warning')}</span><span class="badge error">{L('실패', 'Failed')}</span><span class="badge info">{L('안내', 'Info')}</span></div>
 <div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"><div class="card"><p class="t-cap dim">{L('불러오는 중', 'Loading')}</p><div class="sk"></div><div class="sk" style="width:70%"></div><div class="sk" style="width:45%"></div></div>

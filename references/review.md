@@ -1,6 +1,6 @@
 # Before you say it is finished
 
-Check on the running screen, not in the code.
+Check on the running screen, not in the code. This list finds mistakes; whether the screen is attractive is judged with `taste.md`, part 3.
 
 1. **One main action.** Looking at the screen for two seconds, is the next step obvious? Only one button uses the primary colour.
 2. **Real content.** No sample names, invented numbers, fake reviews, lorem ipsum or empty image boxes left.

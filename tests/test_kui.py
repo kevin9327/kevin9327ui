@@ -139,6 +139,42 @@ class Products3(EveryProduct, unittest.TestCase):
     part = 3
 
 
+class Looks(unittest.TestCase):
+    """A design must say what it looks like, not only that it is accessible."""
+
+    def test_every_product_has_a_complete_look(self):
+        from kuilib import looks
+        ids = [x["id"] for x in looks.looks()]
+        self.assertEqual(len(ids), len(set(ids)))
+        for x in looks.looks():
+            for key in ("tone", "signature", "imagery", "avoid"):
+                self.assertEqual(len(x[key]), 2, x["id"])
+            self.assertIn(x["fill"], ("filled", "lined"))
+        used = {looks.pick(name, "")["id"] for name in engine.product_names()}
+        self.assertEqual(used, set(ids))
+
+    def test_requests_get_the_expected_look(self):
+        for request, look in (("동네 소아과 진료 예약 모바일 화면", "picture-book"), ("설비 모니터링 대시보드", "control-room"),
+                              ("동네 카페 홈페이지", "warm-shop"), ("구청 민원 키오스크", "clear-service"),
+                              ("데이팅 앱", "festival"), ("kids learning app", "picture-book")):
+            self.assertEqual(designmd.build(request)["direction"]["id"], look, request)
+
+    def test_look_can_be_chosen(self):
+        self.assertEqual(designmd.build("병원 예약", feel="quiet-luxury")["radius"], 0)
+        with self.assertRaises(ValueError):
+            designmd.build("병원 예약", feel="nope")
+
+    def test_rule_only_styles_do_not_set_the_appearance(self):
+        d = designmd.build("동네 소아과 진료 예약 모바일 화면", primary="#1F7A4D")
+        self.assertEqual((d["raw"]["style"]["id"], d["filled"], d["radius"]), ("accessible-and-ethical", True, 20))
+        text = render.design_md(d)
+        self.assertIn("기억에 남을 한 가지", text)
+        self.assertIn("바탕 규칙", text)
+
+    def test_a_named_style_still_decides(self):
+        self.assertFalse(designmd.build("네온 느낌 사이버펑크 게임 홈페이지")["plain"])
+
+
 class Output(unittest.TestCase):
     def test_every_screen_previews_in_both_languages(self):
         ids = [s["id"] for s in T.screens()]

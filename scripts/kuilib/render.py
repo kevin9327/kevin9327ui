@@ -65,11 +65,20 @@ def design_md(d):
             L(f"- 제품 유형: {d['product']['name']}", f"- Product type: {d['product']['name']}"),
             L(f"- 화면: {screens}", f"- Screens: {screens}"),
             L(f"- 기기: {d['device']} / 밀도 {d['density']} (1 여유 - 10 빽빽)", f"- Device: {d['device']} / density {d['density']} (1 airy - 10 dense)"),
-            L(f"- 스타일: {raw['style']['name']} — {raw['style']['keywords']}", f"- Style: {raw['style']['name']} — {raw['style']['keywords']}")]
+            f"- {L('바탕 규칙', 'Base rules') if d['plain'] else L('스타일', 'Style')}: {raw['style']['name']} — {raw['style']['keywords']}"]
     if d["ref"]:
         out.append(L(f"- 형태 참고: {d['ref']}의 모서리와 제목 조판만 참고했습니다. 색, 로고, 글꼴은 가져오지 않습니다.",
                      f"- Shape reference: corner and heading treatment only from {d['ref']}. No colours, logos or fonts are copied."))
-    out += ["", "## Colors", "",
+    m, i = d["direction"], 0 if ko else 1
+    out += ["", L(f"### 분위기: {m['ko']}", f"### Feel: {m['en']}"), "",
+            f"- {m['tone'][i]}",
+            L(f"- **기억에 남을 한 가지:** {m['signature'][0]} 힘은 여기에만 주고 나머지는 조용하게 둡니다.",
+              f"- **The one memorable thing:** {m['signature'][1]} Spend the boldness here and keep everything else quiet."),
+            L(f"- 그림: {m['imagery'][0]}", f"- Imagery: {m['imagery'][1]}"),
+            L(f"- 피할 것: {m['avoid'][0]}", f"- Avoid: {m['avoid'][1]}"),
+            L("- 위 내용은 방향입니다. 만들기 전에 이 서비스의 이름, 장소, 물건에서 구체적인 장면 하나를 정해 여기에 적습니다.",
+              "- This is a direction. Before building, choose one concrete scene from this product's own name, place or goods and write it here."),
+            "", "## Colors", "",
             L("코드에는 색 값 대신 토큰 이름을 씁니다. 아래 비율은 실제로 잰 값입니다.", "Use token names in code, not raw values. Ratios below are measured."), "",
             L("| 쓰임 | 배경 | 글자 | 대비 |", "| Use | Background | Text | Contrast |"), "|---|---|---|---|"]
     from .color import contrast
@@ -118,7 +127,13 @@ def design_md(d):
     else:
         out += ["- Buttons name the action ('Save changes'), and the same action keeps the same name everywhere.", "- Errors say what failed and what to do next, without blame."]
     out += ["", "## Components", "", L("값은 맨 위 `components` 토큰에 있습니다. 토큰으로 적을 수 없는 규칙만 여기에 둡니다.", "Values live in the `components` tokens; only rules that tokens cannot express are here."), "",
-            L("- 보조 버튼과 입력칸은 1px `border-strong` 테두리를 둡니다.", "- Secondary buttons and inputs carry a 1px `border-strong` border."),
+            *([L("- 테두리 대신 면과 여백으로 나눕니다. 선택지, 카드, 보조 버튼은 `muted` 면으로 채우고 테두리를 두지 않습니다.",
+                 "- Separate with fill and space, not outlines. Choices, cards and secondary buttons are `muted` fills without borders."),
+               L("- 테두리는 글을 쓰는 입력칸(`border-strong`)과 지금 고른 항목(`primary` 2px)에만 씁니다.",
+                 "- Outlines are only for text inputs (`border-strong`) and the selected item (2px `primary`)."),
+               L("- 면 위에 면을 겹치면 색을 한 단계 바꿉니다. 같은 색 카드 안에 같은 색 버튼을 넣지 않습니다.",
+                 "- A fill on a fill moves one step in colour; never the same tone inside itself.")] if d["filled"] else
+              [L("- 보조 버튼과 입력칸은 1px `border-strong` 테두리를 둡니다.", "- Secondary buttons and inputs carry a 1px `border-strong` border.")]),
             L("- 초점은 3px `ring` 테두리를 2px 띄워 그립니다. 지우지 않습니다.", "- Focus is a 3px `ring` outline with a 2px offset. Never remove it."),
             L("- 오류 입력칸은 `error` 테두리, 아이콘, 아래쪽 설명을 함께 씁니다.", "- Invalid inputs combine an `error` border, an icon and text below."),
             L("- 처리 중 버튼은 폭을 유지한 채 잠그고 '저장 중'처럼 글자를 바꿉니다.", "- A busy button keeps its width, locks, and changes its label."),

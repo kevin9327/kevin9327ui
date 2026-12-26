@@ -11,6 +11,18 @@ Six complete upstream skills are kept in `vendor/companions/`. Read the one `GUI
 | `slides` | HTML presentations with charts | uses `design-system` |
 | `banner-design` | Social, advertising, web and print banners | none |
 
+## Finished examples and the original design workflow
+
+`vendor/showcase/` holds the parts of ui-ux-pro-max that show finished work. Open a page in a browser to see the level to aim for; do not copy one into a product.
+
+| Folder | What it is |
+|---|---|
+| `projects/` | Finished pages: healthcare dashboard, SaaS landing page, dark portfolio |
+| `preview/` | A playful mobile app screen |
+| `stack/` | The plan, commit, build, see, review workflow, a design-review agent and `scripts/design-audit.mjs` (needs Node and Playwright) |
+| `gallery/` | Source of a Next.js style gallery (needs `npm install`) |
+| `docs/` | Typing Korean, Japanese and Chinese in custom inputs |
+
 ## Ask the user first
 
 - `design/scripts/logo/generate.py`, `cip/generate.py` and `icon/generate.py` send the prompt to an outside AI service, need the user's API key and can cost money. Offer an SVG drawn in code as the free alternative.

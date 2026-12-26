@@ -62,7 +62,7 @@ def checkout(L):
 def booking(L):
     slots = "".join(f'<button class="btn {"p" if i == 2 else "s"}" {"disabled" if x[1] else ""}>{x[0]}{x[1]}</button>' for i, x in enumerate(L([("오전 9:30", ""), ("오전 10:00", " 마감"), ("오전 11:00", ""), ("오후 2:00", ""), ("오후 3:30", "")], [("9:30", ""), ("10:00", " Full"), ("11:00", ""), ("14:00", ""), ("15:30", "")])))
     days = "".join(f'<button class="btn {"p" if i == 1 else "s"}">{x}</button>' for i, x in enumerate(L(["28일(월)", "29일(화)", "30일(수)", "31일(목)"], ["Mon 28", "Tue 29", "Wed 30", "Thu 31"])))
-    return f'<div class="frame"><div class="form"><h3 class="t-h2">{L("언제 오실래요?", "When works for you?")}</h3><div class="row">{days}</div><div class="row">{slots}</div><div class="card tight"><b>{L("12월 29일(화) 오전 11:00", "Tue, Dec 29, 11:00")}</b><p class="t-sm dim">{L("하루 전까지 바꾸거나 취소할 수 있어요.", "Change or cancel up to a day before.")}</p></div><button class="btn p">{L("예약하기", "Book")}</button></div></div>'
+    return f'<div class="frame"><div class="form"><h3 class="t-h2">{L("언제 오실래요?", "When works for you?")}</h3><div class="earliest"><div><p class="t-sm">{L("가장 빠른 시간", "Earliest time")}</p><p class="t-h3">{L("오늘 오후 4:30", "Today, 16:30")}</p></div><button class="btn p">{L("고르기", "Choose")}</button></div><div class="row">{days}</div><div class="row">{slots}</div><div class="card tight"><b>{L("12월 29일(화) 오전 11:00", "Tue, Dec 29, 11:00")}</b><p class="t-sm dim">{L("하루 전까지 바꾸거나 취소할 수 있어요.", "Change or cancel up to a day before.")}</p></div><button class="btn p">{L("예약하기", "Book")}</button></div></div>'
 
 
 def settings(L):

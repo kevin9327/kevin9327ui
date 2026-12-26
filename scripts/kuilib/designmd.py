@@ -3,7 +3,7 @@ import json
 import re
 from functools import lru_cache
 
-from . import DATA, color as C, engine as E, text as T
+from . import DATA, color as C, engine as E, looks as K, text as T
 
 DECORATIVE = {"Black Han Sans", "Do Hyeon", "Jua", "Gugi", "Dongle", "Gaegu", "Hi Melody", "Gamja Flower", "Sunflower"}
 FORMAL = ("Government", "Public Service", "Banking", "Legal", "Insurance", "Medical", "Healthcare", "Pharmacy",
@@ -115,6 +115,8 @@ def palette(raw, dark, primary=None, surface=None):
     deepened = not dark and not primary and 3 <= C.contrast("#FFFFFF", main) < 4.5
     if deepened:
         main = C.readable(main, "#FFFFFF")  # a slightly deeper fill lets the label be white
+    if surface == "#FFFFFF" and not dark:
+        muted = C.mix("#FFFFFF", C.mix(main, "#64748B", .55), .08)  # grey with a hint of the main colour
     areas = [bg, card, muted]
     toward = "#FFFFFF" if dark else "#000000"
     p = {"primary": main.upper()}
@@ -128,8 +130,12 @@ def palette(raw, dark, primary=None, surface=None):
     p["accent"] = raw["accent"].upper()
     p["on-accent"] = C.readable(raw.get("on_accent") or C.on(raw["accent"]), raw["accent"])
     p.update({"background": bg.upper(), "surface": card.upper(), "muted": muted.upper()})
+    p["primary-soft"] = C.mix(bg, main, .24) if dark else C.tint(main, .93)
+    p["on-primary-soft"] = C.readable(C.mix(main, toward, .3), p["primary-soft"], 5.5)
     ink = raw["foreground"]
-    if not dark and C.saturation(ink) > .25:
+    if not dark and primary and C.saturation(ink) > .1:
+        ink = C.mix("#0F172A", main, .15)  # the product's own tinted ink would fight a colour the user chose
+    elif not dark and C.saturation(ink) > .25:
         ink = C.mix(ink, "#0F172A", .65)  # keep a hint of the hue without tinting every paragraph
     p["foreground"] = C.readable(ink, areas, 7)
     p["muted-foreground"] = C.readable(raw.get("muted_foreground") or p["foreground"], areas)
@@ -201,7 +207,7 @@ def spacing(device, density):
     return dict(zip(names, (f"{v}px" for v in values)))
 
 
-def components(device, density):
+def components(device, density, filled=False):
     height = {"kiosk": "96px"}.get(device, "36px" if density >= 8 and device != "mobile" else "48px")
     pad = {"kiosk": "24px 40px"}.get(device, "8px 14px" if height == "36px" else "12px 20px")
     c = lambda b, t, ty="label", r="md", **k: dict(
@@ -213,8 +219,12 @@ def components(device, density):
         "button-primary-hover": c("primary-hover", "on-primary", **button),
         "button-primary-pressed": c("primary-pressed", "on-primary", **button),
         "button-primary-disabled": c("disabled", "on-disabled", **button),
-        "button-secondary": c("surface", "foreground", **button),
-        "button-secondary-hover": c("muted", "foreground", **button),
+        "button-secondary": c("muted" if filled else "surface", "foreground", **button),
+        "button-secondary-hover": c("primary-soft" if filled else "muted", "on-primary-soft" if filled else "foreground", **button),
+        "choice": c("muted" if filled else "surface", "foreground", **button),
+        "choice-selected": c("primary", "on-primary", **button),
+        "tile": c("muted" if filled else "surface", "foreground", "label", "lg", padding="{spacing.md}"),
+        "tile-selected": c("primary-soft", "on-primary-soft", "label", "lg", padding="{spacing.md}"),
         "button-destructive": c("error", "on-error", **button),
         "text-input": c("surface", "foreground", "body", height=height, padding="0 14px"),
         "text-input-error": c("surface", "foreground", "body", height=height, padding="0 14px"),
@@ -264,7 +274,7 @@ def default_screens(product, device, health, request=""):
 
 
 def build(request, product=None, screens=None, device=None, density=None, motion=None, variance=None,
-          primary=None, mode=None, lang=None, name=None, look=None):
+          primary=None, mode=None, lang=None, name=None, look=None, feel=None):
     korean = (lang == "ko") if lang else T.has_hangul(request)
     words = T.translate(request) if T.has_hangul(request) else {"english": request, "groups": {}, "unknown": []}
     chosen = E.resolve_product(request, product)
@@ -309,6 +319,8 @@ def build(request, product=None, screens=None, device=None, density=None, motion
     elif work_tool and raw["style"]["id"] in SHOWY and not asked_style:
         swapped = raw["style"]["name"]
         restyle("data-dense-dashboard")
+    direction = K.pick(chosen["name"], request, work_tool, feel)
+    plain = raw["style"]["id"] in K.PLAIN and raw["style"]["id"] != asked_style
     raw_dark = raw["color_mode"] == "dark"
     night_style = raw["style"]["id"] == asked_style and asked_style in ("cyberpunk-ui", "hud-sci-fi-fui", "vaporwave")
     wants_light = mode == "light" or "light mode" in query
@@ -323,13 +335,25 @@ def build(request, product=None, screens=None, device=None, density=None, motion
     primary = primary or asked
     if work_tool and not surface:
         surface = "#F8FAFC"  # tools are looked at all day; keep the page neutral and let status colours speak
+    page = raw["colors"]["background"]
+    pale = plain and not surface and C.luminance(page) > .5  # some products are dark by nature; leave those alone
+    if pale and direction["page"] == "white":
+        surface = "#FFFFFF"
+    elif pale and C.saturation(page) > .12:
+        surface = C.mix(page, "#FFFFFF", .6)  # a page-wide tint this strong tires the eye
     light_raw, dark_raw = (alternate(raw["colors"], True), raw["colors"]) if raw_dark else (raw["colors"], alternate(raw["colors"], False))
     light, night = palette(light_raw, False, primary, surface), palette(dark_raw, True, primary)
     radius, kind = shape(raw["style"]["id"], density)
+    filled = direction["fill"] == "filled" if plain else kind not in ("hard", "none")
+    if plain:
+        radius = min(direction["radius"], 8) if density >= 8 else direction["radius"]
+        kind = "soft" if filled else "none"
     look = look or {}  # optional {"name", "radius", "tracking", "weight"} from an add-on
     radius = look.get("radius", radius)
     if korean:
         pair = pick_ko_fonts(chosen["name"], query, raw["style"]["id"])
+        if pair["id"] == "public" and direction["id"] != "clear-service":
+            pair = ko_fonts()[0]
         fonts = {"heading": pair["heading"], "body": pair["body"], "mono": pair["mono"],
                  "weight": pair["headingWeight"], "why": pair["ko"]}
     else:
@@ -344,11 +368,11 @@ def build(request, product=None, screens=None, device=None, density=None, motion
                     "full": "9999px"},
         "spacing": spacing(device, density),
         "motion": {"fast": (120, "ease-out"), "base": (200, "cubic-bezier(0.2, 0, 0, 1)"), "slow": (320, "cubic-bezier(0.2, 0, 0, 1)")},
-        "components": components(device, density),
+        "components": components(device, density, filled),
     }
     return {"request": request, "name": name or " ".join(request.split())[:40], "korean": korean, "product": chosen,
             "screens": screen_rows, "assumed_screens": assumed, "device": device, "density": density, "raw": raw,
-            "dark": dark, "light": light, "night": night, "tokens": tokens, "radius": radius, "shadow": kind,
+            "dark": dark, "light": light, "night": night, "tokens": tokens, "radius": radius, "shadow": kind, "filled": filled, "plain": plain, "direction": direction,
             "fonts": fonts, "links": font_links([fonts["heading"], fonts["body"], fonts["mono"]]),
             "unknown": words["unknown"], "ref": look.get("name"), "swapped": swapped, "primary_from": "user" if primary else "product"}
 
@@ -362,9 +386,19 @@ def stack(family, korean):
     return f"'{family}', {tail}"
 
 
+def surfaces(d, colors):
+    """How boxes are drawn: by fill and space, or by a line."""
+    if not d["filled"]:
+        return {"fill-control": "surface", "line-control": "border-strong", "fill-card": "surface", "line-card": "border", "fill-nested": "surface"}
+    same = colors["background"] == colors["surface"]
+    return {"fill-control": "muted", "line-control": None, "fill-card": "muted" if same else "surface", "line-card": None,
+            "fill-nested": "surface" if same else "muted"}
+
+
 def tokens_css(d):
     def block(colors):
         lines = [f"  --color-{k}: {v};" for k, v in colors.items()]
+        lines += [f"  --{k}: {f'var(--color-{v})' if v else 'transparent'};" for k, v in surfaces(d, colors).items()]
         return lines + [f"  --shadow-{i}: {s};" for i, s in enumerate(shadows(d, colors), 1)]
     t, k = d["tokens"], d["korean"]
     first, second = (d["night"], d["light"]) if d["dark"] else (d["light"], d["night"])

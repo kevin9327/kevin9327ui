@@ -33,9 +33,10 @@ One command, `scripts/kui.py`, sits on top of the full ui-ux-pro-max database (1
    - `ignored`: words it did not understand. Handle them yourself or rephrase.
    - `PROBLEM`: fix before building.
 3. Steer when the user gave more detail: `--primary "#0F766E"` for a brand colour, `--mode dark`, `--device kiosk`, `--density 1-10`, `--name "<service name>"`.
-4. Build the real screen from `DESIGN.md`. Import `design/tokens.css` and use its variables instead of raw colour values, so a later colour change stays a one-line edit. For the framework in use, check `KUI find "<topic>" --stack react` (or nextjs, vue, flutter, swiftui, wpf, ...).
-5. Build the states listed under each screen (loading, empty, error and so on). They are what a generated UI usually lacks.
-6. Look at the result in a browser at the target size, plus 375px wide for the web, before saying it is finished. Then run through `references/review.md`.
+4. Decide what it looks like. Read `references/taste.md`, then replace the general direction in the "분위기 / Feel" part of `DESIGN.md` with one concrete idea taken from this product's own name, place or goods. Skipping this gives a correct screen that nobody finds attractive. If the direction itself is wrong, rerun with `--look <id>` (`KUI design --help` lists them).
+5. Build the real screen from `DESIGN.md`. Import `design/tokens.css` and use its variables instead of raw colour values, so a later colour change stays a one-line edit. For the framework in use, check `KUI find "<topic>" --stack react` (or nextjs, vue, flutter, swiftui, wpf, ...).
+6. Build the states listed under each screen (loading, empty, error and so on). They are what a generated UI usually lacks.
+7. Look at the result in a browser at the target size, plus 375px wide for the web. Improve what looks plain or crowded and look again, at least twice; `references/taste.md` part 3 says what to look for. Then run through `references/review.md` before saying it is finished.
 
 The preview shows tokens and rough layouts with sample data. It is a direction to discuss, not the finished screen: replace every sample name, number and placeholder box with the project's real content. For a finished screen built this way, with every state wired up, see `examples/clinic-booking/`.
 
@@ -55,6 +56,7 @@ Read `references/korean-ui.md` whenever the UI contains Korean. English-first de
 
 ## More detail, only when needed
 
+- `references/taste.md`: choosing one idea and judging the result by eye
 - `references/korean-ui.md`: Korean type, spacing, wording, input
 - `references/review.md`: final check before delivery
 - `references/companions.md`: the six companion skills and their scripts

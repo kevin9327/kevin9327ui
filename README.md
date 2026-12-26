@@ -4,11 +4,11 @@
 
 *A UI design skill for coding agents that understands Korean and English: one sentence in, `DESIGN.md`, `tokens.css` and a preview out.*
 
-[![병원 예약 화면 세 장. 진료 고르기, 어두운 화면에서 날짜와 시간 고르기, 예약 완료](docs/clinic-booking.png)](https://kevin9327.github.io/kevin9327ui/examples/clinic-booking/)
+[![병원 예약 화면 세 장. 진료 고르기, 어두운 화면에서 날짜와 시간 고르기, 예약 완료. 숲속 병원 앞에 곰과 토끼 선생님이 서 있습니다](docs/clinic-booking.png)](https://kevin9327.github.io/kevin9327ui/examples/clinic-booking/)
 
 **[이 화면 직접 눌러 보기](https://kevin9327.github.io/kevin9327ui/examples/clinic-booking/)**
 
-위 화면은 "동네 소아과 진료 예약 모바일 화면"이라는 요청으로 [디자인 규칙](examples/clinic-booking/DESIGN.md)을 만들고, 에이전트가 그 규칙대로 끝까지 만든 결과입니다. 예약, 변경, 취소가 모두 동작합니다. 불러오는 중, 마감, 방금 다른 사람이 잡은 시간, 연결 실패 같은 상태도 화면 맨 아래 "다른 상태 보기"에서 볼 수 있습니다. 병원은 가상이고, 입력한 내용은 전송하거나 저장하지 않습니다.
+위 화면은 "동네 소아과 진료 예약 모바일 화면"이라는 요청으로 [디자인 규칙](examples/clinic-booking/DESIGN.md)을 만들고, 에이전트가 그 규칙대로 끝까지 만든 결과입니다. 병원 이름 "새싹숲"을 숲으로 그렸고, 고른 시간에 맞춰 해가 움직입니다. 예약, 변경, 취소가 모두 동작합니다. 불러오는 중, 마감, 방금 다른 사람이 잡은 시간, 연결 실패 같은 상태도 화면 맨 아래 "다른 상태 보기"에서 볼 수 있습니다. 병원은 가상이고, 입력한 내용은 전송하거나 저장하지 않습니다.
 
 ## 시작하기
 
@@ -35,11 +35,12 @@ python kevin9327ui/scripts/attach.py
 
 ## 들어 있는 것
 
+- **분위기 10가지:** 그림책, 동네 가게, 관제실, 잡지 등. 제품에 맞는 하나를 골라 기억에 남을 요소, 그림, 피할 것을 정합니다. `--look`으로 바꿀 수 있습니다.
 - **앱 화면 규격 35종:** 대시보드, 목록, 예약, 결제, 채팅, 키오스크 등. 화면마다 순서, 부품, 꼭 있어야 할 상태를 정해 두었습니다.
 - **한국어 사전:** 제품 유형 194개와 "깔끔하게", "네온 느낌" 같은 분위기 표현을 알아듣습니다.
 - **한글 규칙:** 단어 중간에서 끊기지 않는 줄바꿈, 자간, 말투, 한글 글꼴 조합 16개.
 - **자동 검사:** 글자와 배경의 대비가 4.5:1에 못 미치면 색을 고치고, 빠진 상태와 잘못된 참조를 찾습니다.
-- **[ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 자료:** 색 조합 194개, UX 지침 141개, 개발 기술 23종의 지침, 로고와 배너와 발표 자료용 스킬 6종.
+- **[ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 자료:** 색 조합 194개, UX 지침 141개, 개발 기술 23종의 지침, 로고와 배너와 발표 자료용 스킬 6종, 완성 화면 예시와 디자인 검토 절차.
 
 ## 직접 쓰는 명령
 

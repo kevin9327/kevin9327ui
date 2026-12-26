@@ -18,7 +18,7 @@ for stream in (sys.stdout, sys.stderr):
     if hasattr(stream, "reconfigure"):
         stream.reconfigure(encoding="utf-8")
 
-from kuilib import check, designmd, engine, preview, render, text as T  # noqa: E402
+from kuilib import check, designmd, engine, looks, preview, render, text as T  # noqa: E402
 
 try:
     from kuilib import brand_cli  # noqa: E402  optional local add-on, see kuilib/__init__.py
@@ -29,13 +29,13 @@ except ImportError:
 def cmd_design(a):
     d = designmd.build(a.request, product=a.product, screens=a.screen.split(",") if a.screen else None, device=a.device,
                        density=a.density, motion=a.motion, variance=a.variance, primary=a.primary, mode=a.mode,
-                       lang=a.lang, name=a.name, look=brand_cli.shape_of(a.ref) if a.ref else None)
+                       lang=a.lang, name=a.name, look=brand_cli.shape_of(a.ref) if a.ref else None, feel=a.look)
     doc = render.design_md(d)
     problems = [p for p in check.review(doc) if p["level"] == "error"]
     p = d["product"]
     info = {"product": p["name"], "product_from": p["matched"], "product_sure": p["sure"], "other_products": p["others"],
             "screens": [s["id"] for s in d["screens"]], "screens_assumed": d["assumed_screens"], "device": d["device"],
-            "density": d["density"], "style": d["raw"]["style"]["name"], "mode": "dark" if d["dark"] else "light",
+            "density": d["density"], "feel": d["direction"]["id"], "style": d["raw"]["style"]["name"], "mode": "dark" if d["dark"] else "light",
             "primary": d["tokens"]["colors"]["primary"], "fonts": [d["fonts"]["heading"], d["fonts"]["body"]],
             "not_understood": d["unknown"], "check_errors": problems}
     if a.out:
@@ -56,6 +56,9 @@ def cmd_design(a):
     if p["others"]:
         print("  other : " + " | ".join(p["others"]))
     print(f"screens : {', '.join(info['screens'])}{' (ASSUMED - pass --screen to change)' if d['assumed_screens'] else ''}")
+    m = d["direction"]
+    print(f"feel    : {m['ko']} / {m['en']} ({m['id']}; change with --look)")
+    print(f"focus   : {m['signature'][0 if d['korean'] else 1]}")
     print(f"look    : {info['style']} / {info['mode']} / {info['primary']} / {' + '.join(info['fonts'])} / {d['device']} density {d['density']}")
     if d["swapped"]:
         print(f"note    : {d['swapped']} was replaced; it does not suit this screen or its users")
@@ -150,6 +153,7 @@ def main(argv=None):
     d.add_argument("--device", choices=["web", "mobile", "desktop", "kiosk"])
     d.add_argument("--primary", help="brand colour, e.g. #0F766E")
     d.add_argument("--mode", choices=["light", "dark"])
+    d.add_argument("--look", choices=[x["id"] for x in looks.looks()], help="visual direction; chosen from the request when omitted")
     d.set_defaults(ref=None)
     for dial_name in ("density", "motion", "variance"):
         d.add_argument("--" + dial_name, type=dial, metavar="1-10")

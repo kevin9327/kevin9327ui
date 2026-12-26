@@ -15,6 +15,18 @@ const clock = (d) => timeText(`${d.getHours()}:${d.getMinutes()}`);
 const kindOf = (id) => Clinic.KINDS.find((k) => k.id === id);
 const doctorName = (id) => Clinic.DOCTORS.find((d) => d.id === id)?.name ?? "선생님 상관없음";
 const el = (tag, props = {}, ...children) => { const n = Object.assign(document.createElement(tag), props); n.append(...children); return n; };
+const icon = (...ids) => { const n = el("span", { className: "pic", ariaHidden: "true" }); n.innerHTML = ids.map((id) => `<svg><use href="#${id}"/></svg>`).join(""); return n; };
+
+/* ---------- 숲 ---------- */
+/** 고른 시간에 맞춰 해를 옮기고 하늘빛을 바꾼다. */
+function sky(time) {
+  const [h, m] = (time || "13:00").split(":").map(Number);
+  const t = Math.min(1, Math.max(0, (h * 60 + m - 540) / 540)); // 오전 9:00 = 0, 오후 6:00 = 1
+  const scene = $("scene");
+  scene.dataset.sky = t < 0.28 ? "morning" : t < 0.72 ? "noon" : "late";
+  scene.style.setProperty("--x", t);
+  scene.style.setProperty("--y", 1 - (2 * t - 1) ** 2);
+}
 
 /* ---------- 고르기 ---------- */
 function radio(group, value, props, ...content) {
@@ -24,11 +36,12 @@ function radio(group, value, props, ...content) {
   return el("label", { className }, input, ...content);
 }
 
+const FACES = { any: ["rabbit-head", "bear-head"], kim: ["rabbit-head"], lee: ["bear-head"] };
 function renderFixed() {
   $("kinds").replaceChildren(...Clinic.KINDS.map((k) =>
-    radio("kind", k.id, { className: "kind", checked: k.id === pick.kind }, el("span", {}, el("b", { textContent: k.name }), el("small", { textContent: k.note })))));
+    radio("kind", k.id, { className: "tile", checked: k.id === pick.kind }, el("span", {}, icon(`i-${k.id}`), el("b", { textContent: k.name })))));
   $("doctors").replaceChildren(...[{ id: "any", name: "상관없음" }, ...Clinic.DOCTORS].map((d) =>
-    radio("doctor", d.id, { className: "segment", checked: d.id === pick.doctor }, el("span", { textContent: d.name }))));
+    radio("doctor", d.id, { className: "tile face", checked: d.id === pick.doctor }, el("span", {}, icon(...FACES[d.id]), el("b", { textContent: d.name })))));
 }
 
 const free = (day) => day.slots.filter((s) => s.doctors.length);
@@ -40,13 +53,11 @@ function renderDates() {
     const date = asDate(d.date), left = free(d).length;
     const status = d.closed || !d.works || !d.slots.length ? (i === 0 && !d.closed && d.works ? "끝남" : "휴진") : left ? `${left}자리` : "마감";
     const off = status === "휴진" || status === "끝남";
-    const meter = el("i", { className: "meter" });
-    meter.style.setProperty("--left", off ? 0 : left / d.slots.length);
-    return radio("date", d.date, { className: `day ${left ? "" : "none"}`, disabled: off, checked: d.date === pick.date, label: `${dayText(d.date)} ${left ? `${left}자리 남음` : status}` },
-      el("span", {}, el("b", { textContent: date.getDate() === 1 ? `${date.getMonth() + 1}/${date.getDate()}` : date.getDate() }), el("small", { textContent: status }), meter));
+    return radio("date", d.date, { className: `day ${left ? "" : "none"} ${left && left < 4 ? "few" : ""}`, disabled: off, checked: d.date === pick.date, label: `${dayText(d.date)} ${left ? `${left}자리 남음` : status}` },
+      el("span", {}, el("b", { textContent: date.getDate() === 1 ? `${date.getMonth() + 1}/1` : date.getDate() }), el("small", { textContent: i === 0 && left ? "오늘" : status })));
   });
   $("dates").replaceChildren(...head, ...cells);
-  $("range").textContent = `${dayText(data.days[0].date)}부터 ${dayText(data.days.at(-1).date)}까지`;
+  renderSoonest();
 }
 
 function renderTimes() {
@@ -69,7 +80,7 @@ function renderTimes() {
 /* ---------- 안내 ---------- */
 function notice(kind, text, buttons = []) {
   $("time-notice").replaceChildren(...(text ? [el("div", { className: `notice ${kind}` }, el("p", { textContent: text }),
-    buttons.length ? el("div", { className: "actions" }, ...buttons.map(([label, onclick]) => el("button", { type: "button", className: "btn secondary", textContent: label, onclick }))) : "")] : []));
+    buttons.length ? el("div", { className: "actions" }, ...buttons.map(([label, onclick]) => el("button", { type: "button", className: "btn quiet", textContent: label, onclick }))) : "")] : []));
 }
 
 /** 같은 날 가까운 시간부터, 없으면 다음 빈 날에서 찾는다. */
@@ -78,6 +89,16 @@ function nearest(date, time, count) {
   const same = date && time ? free(dayOf(date)).sort((a, b) => Math.abs(minutes(a.time) - minutes(time)) - Math.abs(minutes(b.time) - minutes(time))).map((s) => [date, s.time]) : [];
   const later = data.days.filter((d) => !date || d.date > date).flatMap((d) => free(d).map((s) => [d.date, s.time]));
   return [...same, ...later].slice(0, count);
+}
+/** 아픈 아이를 데려오는 분이 가장 먼저 찾는 것: 제일 빠른 시간. */
+function renderSoonest() {
+  const first = nearest(null, null, 1)[0];
+  const box = $("soonest");
+  if (!first || editing || pick.time) return box.replaceChildren();
+  const [date, time] = first;
+  const when = date === data.days[0].date ? `오늘 ${timeText(time)}` : `${dayText(date)} ${timeText(time)}`;
+  box.replaceChildren(el("button", { type: "button", className: "soonest", onclick: () => choose(date, time, true) },
+    el("span", {}, el("small", { textContent: "가장 빠른 시간" }), el("b", { textContent: when })), el("i", { textContent: "고르기" })));
 }
 const quick = (date, time) => [date === pick.date ? timeText(time) : `${dayText(date)} ${timeText(time)}`, () => choose(date, time, true)];
 
@@ -94,9 +115,13 @@ function explainDay() {
 
 /* ---------- 요약과 시간 잡아 두기 ---------- */
 function renderSummary() {
-  $("when").textContent = pick.time ? `${dayText(pick.date)} ${timeText(pick.time)}` : "시간을 골라 주세요";
+  const when = pick.time && `${dayText(pick.date)} ${timeText(pick.time)}`;
+  $("headline").textContent = when ? `${when}에 뵙겠습니다.` : "평일은 오전\u00a09:00부터 오후\u00a06:00까지, 토요일은 오후\u00a01:00까지 진료합니다.";
+  $("kind-note").textContent = kindOf(pick.kind).note;
   $("what").textContent = `${kindOf(pick.kind).name}, ${doctorName(assigned() ?? pick.doctor)}`;
-  $("submit").textContent = sending ? (editing ? "바꾸는 중" : "예약하는 중") : editing ? "이 시간으로 바꾸기" : "예약하기";
+  $("submit").textContent = sending ? (editing ? "바꾸는 중" : "예약하는 중") : !when ? "시간을 골라 주세요" : `${when}${editing ? "으로 바꾸기" : " 예약하기"}`;
+  sky(pick.time);
+  if (data) renderSoonest();
   const p = $("policy");
   if (!pick.time) return void (p.textContent = "진료 전날 오후\u00a06:00까지 바꾸거나 취소할 수 있습니다.");
   const limit = deadline(pick.date);
@@ -109,7 +134,7 @@ function hold() {
   clearTimeout(holdTimer);
   $("hold").textContent = "";
   if (!pick.time) return;
-  $("hold").textContent = `${clock(new Date(Clinic.now().getTime() + Clinic.HOLD_MS))}까지 이 시간을 잡아 둡니다.`;
+  $("hold").textContent = `${clock(new Date(Clinic.now().getTime() + Clinic.HOLD_MS))}까지 잡아 둡니다.`;
   holdTimer = setTimeout(() => {
     if (sending) return;
     const { date, time } = pick;
@@ -228,24 +253,28 @@ form.addEventListener("submit", async (e) => {
 /* ---------- 확정, 변경, 취소 ---------- */
 function showDone(title, cancelled = false) {
   const b = booking, view = $("done");
-  form.hidden = true; view.hidden = false;
+  form.hidden = true; view.hidden = false; $("intro").hidden = true;
+  $("scene").dataset.done = cancelled ? "cancelled" : "yes";
+  sky(b.time);
   view.classList.toggle("cancelled", cancelled);
   view.querySelector("h1").textContent = title;
-  view.querySelector(".lead").textContent = `${dayText(b.date)} ${timeText(b.time)}`;
+  view.querySelector(".lead span").textContent = dayText(b.date);
+  view.querySelector(".lead b").textContent = timeText(b.time);
   const rows = cancelled ? [["아이", `${b.child} 님`], ["진료", kindOf(b.kind).name]] : [
     ["아이", `${b.child} 님`], ["진료", kindOf(b.kind).name], ["선생님", doctorName(b.doctor)], ["준비", `10분 전까지 와 주세요. ${kindOf(b.kind).bring}`],
-    ["변경과 취소", deadline(b.date) > Clinic.now() ? `${dayText(Clinic.iso(deadline(b.date)))} 오후\u00a06:00까지 할 수 있습니다.` : "병원에 전화해 주세요."]];
+    ["변경과 취소", deadline(b.date) > Clinic.now() ? `${dayText(Clinic.iso(deadline(b.date)))} 오후\u00a06:00까지` : "병원에 전화해 주세요."]];
   view.querySelector("dl").replaceChildren(...rows.flatMap(([a, c]) => [el("dt", { textContent: a }), el("dd", { textContent: c })]));
   const button = (label, kind, onclick) => el("button", { type: "button", className: `btn ${kind}`, textContent: label, onclick });
   const online = deadline(b.date) > Clinic.now();
   view.querySelector(".actions").replaceChildren(...(cancelled ? [button("다시 예약하기", "primary", restart)] :
-    [button("달력에 넣기", "primary", saveCalendar), ...(online ? [button("예약 바꾸기", "secondary", change), button("예약 취소하기", "secondary danger", askCancel)] : [])]));
+    [button("달력에 넣기", "primary", saveCalendar), ...(online ? [button("예약 바꾸기", "quiet", change), button("예약 취소하기", "quiet danger", askCancel)] : [])]));
   scrollTo(0, 0);
   view.querySelector("h1").focus({ preventScroll: true });
 }
 function showForm() {
-  $("done").hidden = true; form.hidden = false;
-  scrollTo(0, 0); form.querySelector("h1").focus({ preventScroll: true });
+  $("done").hidden = true; form.hidden = false; $("intro").hidden = false;
+  delete $("scene").dataset.done;
+  scrollTo(0, 0); $("intro").querySelector("h1").focus({ preventScroll: true });
 }
 function change() {
   editing = true;
@@ -258,10 +287,9 @@ $("stop-editing").onclick = () => { editing = false; $("editing").hidden = true;
 function restart() { booking = null; pick.time = null; hold(); showForm(); renderSummary(); load(); }
 function askCancel() {
   $("cancel-text").textContent = `${dayText(booking.date)} ${timeText(booking.time)} 예약입니다. 취소하면 이 시간은 다른 분이 예약할 수 있습니다.`;
-  $("cancel-dialog").returnValue = "";
   $("cancel-dialog").showModal();
 }
-$("cancel-dialog").addEventListener("close", (e) => { if (e.target.returnValue === "cancel") { Clinic.release(booking); showDone("예약을 취소했습니다", true); } });
+$("cancel-dialog").addEventListener("submit", (e) => { if (e.submitter?.value === "cancel") { e.currentTarget.close(); Clinic.release(booking); showDone("예약을 취소했습니다", true); } });
 
 function saveCalendar() {
   const stamp = (date, time) => `${date.replaceAll("-", "")}T${time.replace(":", "")}00`;
