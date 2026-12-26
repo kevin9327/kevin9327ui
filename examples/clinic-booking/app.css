@@ -124,6 +124,6 @@ footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
   form:not([method]) { display: grid; grid-template-columns: minmax(0, 640px) 300px; justify-content: space-between; align-items: start; }
   .summary { top: var(--space-lg); bottom: auto; grid-template-columns: 1fr; gap: var(--space-md); margin: 72px 0 0; padding: var(--space-lg); border: 1px solid var(--color-border-strong); border-radius: var(--radius-lg); }
   .when { font-size: var(--text-h2); }
-  .summary .msg:empty { margin-top: calc(var(--space-md) * -1); }
+  .summary .msg:empty { position: absolute; }
   .slots { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
