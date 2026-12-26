@@ -1,0 +1,6 @@
+# GitHub Pages: the README is the front page and examples/ is served as it is.
+title: kevin9327ui
+description: 한국어를 알아듣는 UI 디자인 스킬
+lang: ko
+theme: jekyll-theme-primer
+exclude: [vendor, scripts, data, tests, references, SKILL.md, AGENTS.md]

@@ -1,0 +1,5 @@
+# Optional local add-on, never published.
+/brands/
+__pycache__/
+*.pyc
+/.env

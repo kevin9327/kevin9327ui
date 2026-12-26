@@ -1,0 +1,1769 @@
+{
+ "SaaS (General)": {
+  "strong": [
+   "사스",
+   "구독형 소프트웨어",
+   "업무용 소프트웨어",
+   "클라우드 서비스"
+  ],
+  "weak": []
+ },
+ "Micro SaaS": {
+  "strong": [
+   "마이크로 사스",
+   "1인 사스",
+   "소형 사스"
+  ],
+  "weak": []
+ },
+ "E-commerce": {
+  "strong": [
+   "쇼핑몰",
+   "온라인 쇼핑",
+   "이커머스",
+   "온라인 스토어",
+   "자사몰",
+   "커머스",
+   "스마트스토어",
+   "상품 판매"
+  ],
+  "weak": []
+ },
+ "E-commerce Luxury": {
+  "strong": [
+   "명품 쇼핑몰",
+   "명품관",
+   "프리미엄 쇼핑몰",
+   "럭셔리 쇼핑"
+  ],
+  "weak": []
+ },
+ "B2B Service": {
+  "strong": [
+   "기업용 서비스",
+   "B2B",
+   "기업 서비스",
+   "기업 홈페이지",
+   "회사 소개",
+   "회사 홈페이지",
+   "제조업 홈페이지"
+  ],
+  "weak": []
+ },
+ "Financial Dashboard": {
+  "strong": [
+   "재무 대시보드",
+   "금융 대시보드",
+   "매출 대시보드",
+   "회계 대시보드",
+   "증권",
+   "주식",
+   "트레이딩",
+   "투자 현황",
+   "HTS",
+   "MTS"
+  ],
+  "weak": []
+ },
+ "Analytics Dashboard": {
+  "strong": [
+   "분석 대시보드",
+   "통계 화면",
+   "데이터 분석",
+   "지표 현황",
+   "공정 모니터링",
+   "설비 모니터링",
+   "검사 현황",
+   "불량 분석",
+   "생산 현황",
+   "관제",
+   "공장",
+   "제조",
+   "설비",
+   "비전 검사",
+   "검사 장비",
+   "반도체",
+   "배터리",
+   "생산 관리",
+   "불량 검사",
+   "품질 검사",
+   "이미지 검사",
+   "외관 검사",
+   "장비 제어"
+  ],
+  "weak": [
+   "대시보드",
+   "관리자 페이지",
+   "관리자 화면",
+   "관리자",
+   "어드민",
+   "백오피스",
+   "모니터링"
+  ]
+ },
+ "Healthcare App": {
+  "strong": [
+   "건강관리",
+   "헬스케어",
+   "건강 앱",
+   "건강검진",
+   "건강 측정",
+   "체성분",
+   "인바디",
+   "건강"
+  ],
+  "weak": []
+ },
+ "Educational App": {
+  "strong": [
+   "교육 앱",
+   "교육",
+   "학습 앱",
+   "학원",
+   "에듀테크",
+   "학습"
+  ],
+  "weak": []
+ },
+ "Creative Agency": {
+  "strong": [
+   "크리에이티브 에이전시",
+   "디자인 에이전시",
+   "디자인 회사",
+   "제작 스튜디오"
+  ],
+  "weak": []
+ },
+ "Portfolio/Personal": {
+  "strong": [
+   "포트폴리오",
+   "개인 홈페이지",
+   "자기소개 페이지",
+   "개인 사이트"
+  ],
+  "weak": []
+ },
+ "Gaming": {
+  "strong": [
+   "게임",
+   "게임 플랫폼",
+   "게임 사이트",
+   "e스포츠"
+  ],
+  "weak": []
+ },
+ "Government/Public Service": {
+  "strong": [
+   "공공 서비스",
+   "공공기관",
+   "관공서",
+   "정부 서비스",
+   "지자체",
+   "시청",
+   "구청"
+  ],
+  "weak": []
+ },
+ "Fintech/Crypto": {
+  "strong": [
+   "핀테크",
+   "암호화폐",
+   "가상자산",
+   "코인 거래소",
+   "코인",
+   "비트코인",
+   "간편결제",
+   "간편송금"
+  ],
+  "weak": []
+ },
+ "Social Media App": {
+  "strong": [
+   "소셜 미디어",
+   "SNS",
+   "소셜 앱",
+   "피드 앱"
+  ],
+  "weak": []
+ },
+ "Productivity Tool": {
+  "strong": [
+   "생산성 도구",
+   "할 일 관리",
+   "할 일",
+   "할일",
+   "투두",
+   "업무 관리",
+   "프로젝트 관리",
+   "사내",
+   "휴가 신청",
+   "근태",
+   "인사 관리",
+   "업무 시스템"
+  ],
+  "weak": []
+ },
+ "Design System/Component Library": {
+  "strong": [
+   "디자인 시스템",
+   "컴포넌트 라이브러리",
+   "UI 킷"
+  ],
+  "weak": []
+ },
+ "AI/Chatbot Platform": {
+  "strong": [
+   "챗봇",
+   "AI 비서",
+   "인공지능 비서",
+   "AI 상담",
+   "AI 서비스",
+   "인공지능 서비스",
+   "AI 채팅",
+   "LLM"
+  ],
+  "weak": []
+ },
+ "NFT/Web3 Platform": {
+  "strong": [
+   "NFT",
+   "웹3",
+   "블록체인"
+  ],
+  "weak": []
+ },
+ "Creator Economy Platform": {
+  "strong": [
+   "크리에이터 플랫폼",
+   "창작자 후원",
+   "후원 플랫폼",
+   "유튜버",
+   "크리에이터"
+  ],
+  "weak": []
+ },
+ "Remote Work/Collaboration Tool": {
+  "strong": [
+   "협업 도구",
+   "원격 근무",
+   "재택근무",
+   "화상회의",
+   "그룹웨어"
+  ],
+  "weak": []
+ },
+ "Mental Health App": {
+  "strong": [
+   "정신 건강",
+   "심리 상담",
+   "마음 건강",
+   "상담 앱"
+  ],
+  "weak": []
+ },
+ "Pet Tech App": {
+  "strong": [
+   "반려동물",
+   "펫",
+   "펫샵",
+   "강아지",
+   "고양이",
+   "애견",
+   "애완동물",
+   "반려견",
+   "반려묘"
+  ],
+  "weak": []
+ },
+ "Smart Home/IoT Dashboard": {
+  "strong": [
+   "스마트홈",
+   "사물인터넷",
+   "IoT"
+  ],
+  "weak": []
+ },
+ "EV/Charging Ecosystem": {
+  "strong": [
+   "전기차",
+   "충전소",
+   "전기차 충전"
+  ],
+  "weak": []
+ },
+ "Subscription Box Service": {
+  "strong": [
+   "구독 박스",
+   "정기배송",
+   "정기 구독 상품"
+  ],
+  "weak": []
+ },
+ "Podcast Platform": {
+  "strong": [
+   "팟캐스트",
+   "오디오 방송"
+  ],
+  "weak": []
+ },
+ "Dating App": {
+  "strong": [
+   "데이팅",
+   "소개팅",
+   "연애 앱",
+   "만남 앱",
+   "매칭 앱",
+   "결혼정보"
+  ],
+  "weak": []
+ },
+ "Micro-Credentials/Badges Platform": {
+  "strong": [
+   "디지털 배지",
+   "자격 인증",
+   "수료증",
+   "자격증"
+  ],
+  "weak": []
+ },
+ "Knowledge Base/Documentation": {
+  "strong": [
+   "도움말 센터",
+   "지식 베이스",
+   "문서 사이트",
+   "매뉴얼",
+   "기술 문서",
+   "고객센터",
+   "도움말"
+  ],
+  "weak": []
+ },
+ "Hyperlocal Services": {
+  "strong": [
+   "동네 서비스",
+   "지역 생활",
+   "하이퍼로컬"
+  ],
+  "weak": [
+   "동네"
+  ]
+ },
+ "Beauty/Spa/Wellness Service": {
+  "strong": [
+   "미용실",
+   "뷰티",
+   "네일샵",
+   "네일",
+   "피부관리",
+   "스파",
+   "마사지",
+   "헤어샵",
+   "에스테틱",
+   "화장품",
+   "피부 관리"
+  ],
+  "weak": []
+ },
+ "Luxury/Premium Brand": {
+  "strong": [
+   "럭셔리 브랜드",
+   "명품 브랜드",
+   "프리미엄 브랜드",
+   "하이엔드",
+   "명품"
+  ],
+  "weak": []
+ },
+ "Restaurant/Food Service": {
+  "strong": [
+   "식당",
+   "음식점",
+   "레스토랑",
+   "맛집",
+   "메뉴판",
+   "고깃집",
+   "테이블오더",
+   "외식",
+   "음식 주문"
+  ],
+  "weak": []
+ },
+ "Fitness/Gym App": {
+  "strong": [
+   "헬스장",
+   "피트니스",
+   "운동 앱",
+   "운동",
+   "퍼스널 트레이닝",
+   "필라테스"
+  ],
+  "weak": []
+ },
+ "Real Estate/Property": {
+  "strong": [
+   "부동산",
+   "매물",
+   "아파트",
+   "원룸",
+   "분양",
+   "전세",
+   "공인중개"
+  ],
+  "weak": []
+ },
+ "Travel/Tourism Agency": {
+  "strong": [
+   "여행",
+   "여행사",
+   "관광",
+   "투어",
+   "패키지여행"
+  ],
+  "weak": []
+ },
+ "Hotel/Hospitality": {
+  "strong": [
+   "호텔",
+   "숙박",
+   "펜션",
+   "리조트",
+   "숙소",
+   "게스트하우스",
+   "캠핑장",
+   "글램핑"
+  ],
+  "weak": []
+ },
+ "Wedding/Event Planning": {
+  "strong": [
+   "웨딩",
+   "결혼식",
+   "청첩장",
+   "예식장"
+  ],
+  "weak": []
+ },
+ "Legal Services": {
+  "strong": [
+   "법률",
+   "법무",
+   "변호사",
+   "로펌",
+   "법무법인",
+   "세무사",
+   "세무",
+   "회계사",
+   "노무사"
+  ],
+  "weak": []
+ },
+ "Insurance Platform": {
+  "strong": [
+   "보험",
+   "보험 비교",
+   "실손보험"
+  ],
+  "weak": []
+ },
+ "Banking/Traditional Finance": {
+  "strong": [
+   "은행",
+   "뱅킹",
+   "인터넷뱅킹",
+   "대출",
+   "예금",
+   "적금"
+  ],
+  "weak": []
+ },
+ "Online Course/E-learning": {
+  "strong": [
+   "온라인 강의",
+   "인강",
+   "인터넷 강의",
+   "이러닝",
+   "강의 플랫폼",
+   "클래스 플랫폼",
+   "강의"
+  ],
+  "weak": []
+ },
+ "Non-profit/Charity": {
+  "strong": [
+   "비영리",
+   "기부",
+   "자선",
+   "후원 단체",
+   "봉사"
+  ],
+  "weak": []
+ },
+ "Music Streaming": {
+  "strong": [
+   "음악 스트리밍",
+   "음악 앱",
+   "음원",
+   "음악 감상",
+   "음악"
+  ],
+  "weak": []
+ },
+ "Video Streaming/OTT": {
+  "strong": [
+   "OTT",
+   "동영상 스트리밍",
+   "영상 스트리밍",
+   "영화 스트리밍",
+   "동영상 플랫폼"
+  ],
+  "weak": []
+ },
+ "Job Board/Recruitment": {
+  "strong": [
+   "채용",
+   "구인구직",
+   "구인",
+   "구직",
+   "취업",
+   "알바",
+   "아르바이트",
+   "채용 공고",
+   "리크루팅"
+  ],
+  "weak": []
+ },
+ "Marketplace (P2P)": {
+  "strong": [
+   "오픈마켓",
+   "개인 거래",
+   "마켓플레이스",
+   "중개 플랫폼",
+   "직거래"
+  ],
+  "weak": []
+ },
+ "Logistics/Delivery": {
+  "strong": [
+   "물류",
+   "택배",
+   "배송 조회",
+   "배송",
+   "화물",
+   "운송"
+  ],
+  "weak": []
+ },
+ "Agriculture/Farm Tech": {
+  "strong": [
+   "농업",
+   "스마트팜",
+   "농장",
+   "농산물"
+  ],
+  "weak": []
+ },
+ "Construction/Architecture": {
+  "strong": [
+   "건설",
+   "시공",
+   "건축 회사",
+   "건설사",
+   "토목"
+  ],
+  "weak": []
+ },
+ "Automotive/Car Dealership": {
+  "strong": [
+   "자동차",
+   "중고차",
+   "차량",
+   "신차"
+  ],
+  "weak": []
+ },
+ "Photography Studio": {
+  "strong": [
+   "사진관",
+   "사진 스튜디오",
+   "스냅사진",
+   "촬영 스튜디오",
+   "사진작가"
+  ],
+  "weak": []
+ },
+ "Coworking Space": {
+  "strong": [
+   "공유오피스",
+   "공유 사무실",
+   "코워킹"
+  ],
+  "weak": []
+ },
+ "Home Services (Plumber/Electrician)": {
+  "strong": [
+   "집수리",
+   "출장 수리",
+   "청소 서비스",
+   "설비 수리",
+   "배관",
+   "전기 공사",
+   "이사 업체"
+  ],
+  "weak": []
+ },
+ "Childcare/Daycare": {
+  "strong": [
+   "어린이집",
+   "유치원",
+   "보육",
+   "아이 돌봄"
+  ],
+  "weak": []
+ },
+ "Senior Care/Elderly": {
+  "strong": [
+   "요양",
+   "요양원",
+   "노인 돌봄",
+   "시니어 케어",
+   "실버 케어"
+  ],
+  "weak": []
+ },
+ "Medical Clinic": {
+  "strong": [
+   "병원",
+   "의원",
+   "클리닉",
+   "한의원",
+   "내과",
+   "정형외과",
+   "피부과",
+   "안과",
+   "소아과",
+   "진료 예약",
+   "병원 예약",
+   "진료"
+  ],
+  "weak": []
+ },
+ "Pharmacy/Drug Store": {
+  "strong": [
+   "약국",
+   "의약품"
+  ],
+  "weak": []
+ },
+ "Dental Practice": {
+  "strong": [
+   "치과",
+   "임플란트",
+   "치아교정"
+  ],
+  "weak": []
+ },
+ "Veterinary Clinic": {
+  "strong": [
+   "동물병원"
+  ],
+  "weak": []
+ },
+ "Florist/Plant Shop": {
+  "strong": [
+   "꽃집",
+   "꽃배달",
+   "화원",
+   "플라워샵"
+  ],
+  "weak": []
+ },
+ "Bakery/Cafe": {
+  "strong": [
+   "카페",
+   "베이커리",
+   "빵집",
+   "커피숍",
+   "커피",
+   "디저트"
+  ],
+  "weak": []
+ },
+ "Brewery/Winery": {
+  "strong": [
+   "양조장",
+   "와인",
+   "맥주",
+   "와이너리",
+   "막걸리",
+   "전통주"
+  ],
+  "weak": []
+ },
+ "Airline": {
+  "strong": [
+   "항공사",
+   "항공권",
+   "비행기"
+  ],
+  "weak": []
+ },
+ "News/Media Platform": {
+  "strong": [
+   "뉴스",
+   "신문",
+   "언론사",
+   "언론"
+  ],
+  "weak": []
+ },
+ "Magazine/Blog": {
+  "strong": [
+   "매거진",
+   "잡지",
+   "블로그"
+  ],
+  "weak": []
+ },
+ "Freelancer Platform": {
+  "strong": [
+   "프리랜서",
+   "외주",
+   "재능 마켓"
+  ],
+  "weak": []
+ },
+ "Marketing Agency": {
+  "strong": [
+   "마케팅 대행사",
+   "광고 대행사",
+   "마케팅",
+   "광고"
+  ],
+  "weak": []
+ },
+ "Event Management": {
+  "strong": [
+   "행사 관리",
+   "행사 기획",
+   "이벤트 관리",
+   "행사"
+  ],
+  "weak": []
+ },
+ "Membership/Community": {
+  "strong": [
+   "멤버십",
+   "동호회",
+   "동창회",
+   "회비 관리"
+  ],
+  "weak": [
+   "커뮤니티"
+  ]
+ },
+ "Newsletter Platform": {
+  "strong": [
+   "뉴스레터"
+  ],
+  "weak": []
+ },
+ "Digital Products/Downloads": {
+  "strong": [
+   "디지털 상품",
+   "전자책 판매",
+   "템플릿 판매",
+   "전자책"
+  ],
+  "weak": []
+ },
+ "Church/Religious Organization": {
+  "strong": [
+   "교회",
+   "성당",
+   "사찰",
+   "종교"
+  ],
+  "weak": []
+ },
+ "Sports Team/Club": {
+  "strong": [
+   "스포츠팀",
+   "구단",
+   "축구 클럽",
+   "스포츠 클럽",
+   "야구단",
+   "스포츠"
+  ],
+  "weak": []
+ },
+ "Museum/Gallery": {
+  "strong": [
+   "박물관",
+   "미술관",
+   "갤러리",
+   "전시관",
+   "전시회"
+  ],
+  "weak": []
+ },
+ "Theater/Cinema": {
+  "strong": [
+   "영화관",
+   "극장",
+   "공연장",
+   "연극"
+  ],
+  "weak": []
+ },
+ "Language Learning App": {
+  "strong": [
+   "외국어",
+   "영어 회화",
+   "언어 학습",
+   "영어 공부",
+   "영어 단어",
+   "외국어 단어"
+  ],
+  "weak": []
+ },
+ "Coding Bootcamp": {
+  "strong": [
+   "코딩 부트캠프",
+   "부트캠프",
+   "코딩 학원"
+  ],
+  "weak": []
+ },
+ "Cybersecurity Platform": {
+  "strong": [
+   "보안 플랫폼",
+   "사이버보안",
+   "정보보안",
+   "보안 관제",
+   "보안"
+  ],
+  "weak": []
+ },
+ "Developer Tool / IDE": {
+  "strong": [
+   "개발자 도구",
+   "개발 도구",
+   "코드 에디터"
+  ],
+  "weak": []
+ },
+ "Biotech / Life Sciences": {
+  "strong": [
+   "바이오",
+   "생명과학",
+   "제약",
+   "제약회사"
+  ],
+  "weak": []
+ },
+ "Space Tech / Aerospace": {
+  "strong": [
+   "우주",
+   "항공우주"
+  ],
+  "weak": []
+ },
+ "Architecture / Interior": {
+  "strong": [
+   "건축사무소",
+   "건축 설계",
+   "인테리어 회사",
+   "인테리어 업체"
+  ],
+  "weak": []
+ },
+ "Quantum Computing Interface": {
+  "strong": [
+   "양자컴퓨팅",
+   "양자컴퓨터"
+  ],
+  "weak": []
+ },
+ "Biohacking / Longevity App": {
+  "strong": [
+   "바이오해킹",
+   "항노화"
+  ],
+  "weak": []
+ },
+ "Autonomous Drone Fleet Manager": {
+  "strong": [
+   "드론 관제",
+   "드론"
+  ],
+  "weak": []
+ },
+ "Generative Art Platform": {
+  "strong": [
+   "생성형 아트",
+   "AI 그림",
+   "AI 아트"
+  ],
+  "weak": []
+ },
+ "Spatial Computing OS / App": {
+  "strong": [
+   "공간 컴퓨팅",
+   "비전프로",
+   "메타버스",
+   "증강현실",
+   "가상현실"
+  ],
+  "weak": []
+ },
+ "Sustainable Energy / Climate Tech": {
+  "strong": [
+   "신재생에너지",
+   "태양광",
+   "탄소중립",
+   "기후",
+   "에너지 관리"
+  ],
+  "weak": []
+ },
+ "Personal Finance Tracker": {
+  "strong": [
+   "가계부",
+   "자산관리",
+   "용돈기입장",
+   "지출 관리",
+   "용돈"
+  ],
+  "weak": []
+ },
+ "Chat & Messaging App": {
+  "strong": [
+   "메신저",
+   "메시지 앱"
+  ],
+  "weak": [
+   "채팅"
+  ]
+ },
+ "Notes & Writing App": {
+  "strong": [
+   "메모 앱",
+   "노트 앱",
+   "글쓰기 앱",
+   "메모",
+   "필기"
+  ],
+  "weak": []
+ },
+ "Habit Tracker": {
+  "strong": [
+   "습관",
+   "루틴"
+  ],
+  "weak": []
+ },
+ "Food Delivery / On-Demand": {
+  "strong": [
+   "음식 배달",
+   "배달 앱",
+   "배달 주문",
+   "배달"
+  ],
+  "weak": []
+ },
+ "Ride Hailing / Transportation": {
+  "strong": [
+   "택시",
+   "차량 호출",
+   "대리운전",
+   "카풀",
+   "킥보드"
+  ],
+  "weak": []
+ },
+ "Recipe & Cooking App": {
+  "strong": [
+   "레시피",
+   "요리"
+  ],
+  "weak": []
+ },
+ "Meditation & Mindfulness": {
+  "strong": [
+   "명상",
+   "마음챙김"
+  ],
+  "weak": []
+ },
+ "Weather App": {
+  "strong": [
+   "날씨",
+   "기상"
+  ],
+  "weak": []
+ },
+ "Diary & Journal App": {
+  "strong": [
+   "일기",
+   "다이어리",
+   "일기장"
+  ],
+  "weak": []
+ },
+ "CRM & Client Management": {
+  "strong": [
+   "고객 관리",
+   "CRM",
+   "영업 관리",
+   "거래처 관리"
+  ],
+  "weak": []
+ },
+ "Inventory & Stock Management": {
+  "strong": [
+   "재고 관리",
+   "재고",
+   "창고 관리",
+   "입출고",
+   "자재 관리"
+  ],
+  "weak": []
+ },
+ "Flashcard & Study Tool": {
+  "strong": [
+   "암기 카드",
+   "플래시카드",
+   "단어장",
+   "암기"
+  ],
+  "weak": []
+ },
+ "Booking & Appointment App": {
+  "strong": [],
+  "weak": [
+   "예약 앱",
+   "예약 시스템",
+   "예약 관리",
+   "예약"
+  ]
+ },
+ "Invoice & Billing Tool": {
+  "strong": [
+   "견적서",
+   "세금계산서",
+   "청구서",
+   "인보이스",
+   "거래명세서"
+  ],
+  "weak": []
+ },
+ "Grocery & Shopping List": {
+  "strong": [
+   "장보기",
+   "마트",
+   "식료품"
+  ],
+  "weak": []
+ },
+ "Timer & Pomodoro": {
+  "strong": [
+   "타이머",
+   "뽀모도로",
+   "스톱워치"
+  ],
+  "weak": []
+ },
+ "Parenting & Baby Tracker": {
+  "strong": [
+   "육아",
+   "아기",
+   "임신",
+   "출산"
+  ],
+  "weak": []
+ },
+ "Scanner & Document Manager": {
+  "strong": [
+   "스캐너",
+   "문서 스캔"
+  ],
+  "weak": []
+ },
+ "Calendar & Scheduling App": {
+  "strong": [],
+  "weak": [
+   "캘린더",
+   "일정 관리",
+   "일정",
+   "스케줄",
+   "달력"
+  ]
+ },
+ "Password Manager": {
+  "strong": [
+   "비밀번호 관리"
+  ],
+  "weak": []
+ },
+ "Expense Splitter / Bill Split": {
+  "strong": [
+   "더치페이",
+   "모임 정산"
+  ],
+  "weak": []
+ },
+ "Voice Recorder & Memo": {
+  "strong": [
+   "녹음",
+   "음성 메모"
+  ],
+  "weak": []
+ },
+ "Bookmark & Read-Later": {
+  "strong": [
+   "북마크",
+   "나중에 읽기"
+  ],
+  "weak": []
+ },
+ "Translator App": {
+  "strong": [
+   "번역",
+   "통역"
+  ],
+  "weak": []
+ },
+ "Calculator & Unit Converter": {
+  "strong": [
+   "계산기",
+   "단위 변환"
+  ],
+  "weak": []
+ },
+ "Alarm & World Clock": {
+  "strong": [
+   "알람",
+   "세계 시계"
+  ],
+  "weak": []
+ },
+ "File Manager & Transfer": {
+  "strong": [
+   "파일 관리",
+   "파일 전송",
+   "파일 공유"
+  ],
+  "weak": []
+ },
+ "Email Client": {
+  "strong": [
+   "이메일",
+   "메일 앱"
+  ],
+  "weak": []
+ },
+ "Casual Puzzle Game": {
+  "strong": [
+   "퍼즐 게임",
+   "캐주얼 게임",
+   "퍼즐"
+  ],
+  "weak": []
+ },
+ "Trivia & Quiz Game": {
+  "strong": [
+   "퀴즈"
+  ],
+  "weak": []
+ },
+ "Card & Board Game": {
+  "strong": [
+   "보드게임",
+   "카드 게임",
+   "바둑"
+  ],
+  "weak": []
+ },
+ "Idle & Clicker Game": {
+  "strong": [
+   "방치형 게임",
+   "방치형"
+  ],
+  "weak": []
+ },
+ "Word & Crossword Game": {
+  "strong": [
+   "낱말 퍼즐",
+   "십자말풀이",
+   "끝말잇기"
+  ],
+  "weak": []
+ },
+ "Arcade & Retro Game": {
+  "strong": [
+   "아케이드",
+   "레트로 게임",
+   "오락실"
+  ],
+  "weak": []
+ },
+ "Photo Editor & Filters": {
+  "strong": [
+   "사진 편집",
+   "사진 보정",
+   "카메라 필터",
+   "보정 앱"
+  ],
+  "weak": []
+ },
+ "Short Video Editor": {
+  "strong": [
+   "영상 편집",
+   "숏폼",
+   "쇼츠",
+   "릴스"
+  ],
+  "weak": []
+ },
+ "Drawing & Sketching Canvas": {
+  "strong": [
+   "그림 그리기",
+   "드로잉",
+   "스케치"
+  ],
+  "weak": []
+ },
+ "Music Creation & Beat Maker": {
+  "strong": [
+   "작곡",
+   "비트 메이커",
+   "음악 제작"
+  ],
+  "weak": []
+ },
+ "Meme & Sticker Maker": {
+  "strong": [
+   "이모티콘",
+   "스티커"
+  ],
+  "weak": []
+ },
+ "AI Photo & Avatar Generator": {
+  "strong": [
+   "AI 프로필",
+   "AI 사진",
+   "아바타"
+  ],
+  "weak": []
+ },
+ "Link-in-Bio Page Builder": {
+  "strong": [
+   "링크 모음",
+   "프로필 링크",
+   "링크인바이오"
+  ],
+  "weak": []
+ },
+ "Wardrobe & Outfit Planner": {
+  "strong": [
+   "옷장",
+   "코디"
+  ],
+  "weak": []
+ },
+ "Plant Care Tracker": {
+  "strong": [
+   "식물",
+   "화분",
+   "반려식물"
+  ],
+  "weak": []
+ },
+ "Book & Reading Tracker": {
+  "strong": [
+   "독서",
+   "책 기록",
+   "서재"
+  ],
+  "weak": []
+ },
+ "Couple & Relationship App": {
+  "strong": [
+   "커플"
+  ],
+  "weak": []
+ },
+ "Family Calendar & Chores": {
+  "strong": [
+   "가족 일정",
+   "집안일",
+   "가족 캘린더"
+  ],
+  "weak": []
+ },
+ "Mood Tracker": {
+  "strong": [
+   "감정 기록",
+   "기분 기록"
+  ],
+  "weak": []
+ },
+ "Gift & Wishlist": {
+  "strong": [
+   "선물",
+   "위시리스트"
+  ],
+  "weak": []
+ },
+ "Running & Cycling GPS": {
+  "strong": [
+   "러닝",
+   "달리기",
+   "자전거",
+   "등산"
+  ],
+  "weak": []
+ },
+ "Yoga & Stretching Guide": {
+  "strong": [
+   "요가",
+   "스트레칭"
+  ],
+  "weak": []
+ },
+ "Sleep Tracker": {
+  "strong": [
+   "수면"
+  ],
+  "weak": []
+ },
+ "Calorie & Nutrition Counter": {
+  "strong": [
+   "칼로리",
+   "식단",
+   "다이어트",
+   "영양"
+  ],
+  "weak": []
+ },
+ "Period & Cycle Tracker": {
+  "strong": [
+   "생리 주기",
+   "월경"
+  ],
+  "weak": []
+ },
+ "Medication & Pill Reminder": {
+  "strong": [
+   "복약",
+   "약 알림",
+   "복용 알림"
+  ],
+  "weak": []
+ },
+ "Water & Hydration Reminder": {
+  "strong": [
+   "물 마시기",
+   "수분 섭취"
+  ],
+  "weak": []
+ },
+ "Fasting & Intermittent Timer": {
+  "strong": [
+   "간헐적 단식",
+   "단식"
+  ],
+  "weak": []
+ },
+ "Anonymous Community / Confession": {
+  "strong": [
+   "익명 커뮤니티",
+   "익명 게시판",
+   "대나무숲",
+   "익명"
+  ],
+  "weak": []
+ },
+ "Local Events & Discovery": {
+  "strong": [
+   "동네 행사",
+   "지역 축제",
+   "축제",
+   "지역 행사"
+  ],
+  "weak": []
+ },
+ "Study Together / Virtual Coworking": {
+  "strong": [
+   "스터디",
+   "독서실",
+   "스터디카페",
+   "공부 모임"
+  ],
+  "weak": []
+ },
+ "Coding Challenge & Practice": {
+  "strong": [
+   "코딩 테스트",
+   "알고리즘 문제",
+   "코딩 연습"
+  ],
+  "weak": []
+ },
+ "Kids Learning (ABC & Math)": {
+  "strong": [
+   "유아 학습",
+   "한글 공부",
+   "아이 학습",
+   "어린이 교육",
+   "키즈"
+  ],
+  "weak": []
+ },
+ "Music Instrument Learning": {
+  "strong": [
+   "악기",
+   "피아노",
+   "기타 연습"
+  ],
+  "weak": []
+ },
+ "Parking Finder": {
+  "strong": [
+   "주차",
+   "주차장"
+  ],
+  "weak": []
+ },
+ "Public Transit Guide": {
+  "strong": [
+   "대중교통",
+   "지하철",
+   "버스"
+  ],
+  "weak": []
+ },
+ "Road Trip Planner": {
+  "strong": [
+   "드라이브",
+   "여행 코스",
+   "자동차 여행"
+  ],
+  "weak": []
+ },
+ "VPN & Privacy Tool": {
+  "strong": [
+   "VPN",
+   "개인정보 보호"
+  ],
+  "weak": []
+ },
+ "Emergency SOS & Safety": {
+  "strong": [
+   "긴급 신고",
+   "안심 귀가",
+   "SOS",
+   "재난"
+  ],
+  "weak": []
+ },
+ "Wallpaper & Theme App": {
+  "strong": [
+   "배경화면",
+   "테마 앱"
+  ],
+  "weak": []
+ },
+ "White Noise & Ambient Sound": {
+  "strong": [
+   "백색소음",
+   "수면 음악"
+  ],
+  "weak": []
+ },
+ "Home Decoration & Interior Design": {
+  "strong": [
+   "인테리어",
+   "홈데코",
+   "가구"
+  ],
+  "weak": []
+ },
+ "Academic Journal / Scholarly Publishing": {
+  "strong": [
+   "학술지",
+   "논문"
+  ],
+  "weak": []
+ },
+ "API Developer Portal": {
+  "strong": [
+   "API 문서",
+   "API 포털",
+   "오픈 API"
+  ],
+  "weak": []
+ },
+ "Forum / Discussion Board": {
+  "strong": [
+   "포럼",
+   "토론방"
+  ],
+  "weak": [
+   "게시판"
+  ]
+ },
+ "Directory / Listing Site": {
+  "strong": [
+   "업체 목록",
+   "디렉터리",
+   "전화번호부",
+   "업체 찾기"
+  ],
+  "weak": []
+ },
+ "Status Page / Incident Management": {
+  "strong": [
+   "장애 현황",
+   "서비스 상태",
+   "상태 페이지"
+  ],
+  "weak": []
+ },
+ "Wiki / Encyclopedia": {
+  "strong": [
+   "위키",
+   "백과사전"
+  ],
+  "weak": []
+ },
+ "Auction Platform": {
+  "strong": [
+   "경매"
+  ],
+  "weak": []
+ },
+ "Changelog / Release Notes": {
+  "strong": [
+   "업데이트 내역",
+   "릴리스 노트",
+   "패치 노트",
+   "변경 이력"
+  ],
+  "weak": []
+ },
+ "Citizen Science Platform": {
+  "strong": [
+   "시민 과학"
+  ],
+  "weak": []
+ },
+ "Classifieds / Buy-Sell": {
+  "strong": [
+   "중고거래",
+   "벼룩시장",
+   "중고"
+  ],
+  "weak": []
+ },
+ "Conference / Symposium Landing Page": {
+  "strong": [
+   "컨퍼런스",
+   "세미나",
+   "학회",
+   "심포지엄"
+  ],
+  "weak": []
+ },
+ "Crowdfunding Platform": {
+  "strong": [
+   "크라우드펀딩",
+   "펀딩"
+  ],
+  "weak": []
+ },
+ "Digital Signage / Kiosk": {
+  "strong": [
+   "디지털 사이니지",
+   "전광판"
+  ],
+  "weak": [
+   "키오스크",
+   "무인 단말기",
+   "무인주문기"
+  ]
+ },
+ "E-signature / Document Workflow": {
+  "strong": [
+   "전자서명",
+   "전자계약",
+   "전자결재",
+   "문서 결재"
+  ],
+  "weak": []
+ },
+ "Feature Flag / Config Management": {
+  "strong": [
+   "기능 플래그",
+   "설정 배포",
+   "환경 설정 관리"
+  ],
+  "weak": []
+ },
+ "Government Portal / Civic Services": {
+  "strong": [
+   "민원",
+   "전자정부",
+   "시민 포털",
+   "행정 서비스"
+  ],
+  "weak": []
+ },
+ "Grant / Funding Portal": {
+  "strong": [
+   "지원사업",
+   "정부지원금",
+   "보조금",
+   "지원금",
+   "공모전"
+  ],
+  "weak": []
+ },
+ "LMS (Learning Management System)": {
+  "strong": [
+   "학습관리시스템",
+   "LMS",
+   "수강 관리",
+   "학사 관리",
+   "사내 교육"
+  ],
+  "weak": []
+ },
+ "No-code / Low-code Builder": {
+  "strong": [
+   "노코드",
+   "로우코드"
+  ],
+  "weak": []
+ },
+ "Open Source Project Landing": {
+  "strong": [
+   "오픈소스"
+  ],
+  "weak": []
+ },
+ "Patient Portal / Health Records": {
+  "strong": [
+   "환자 포털",
+   "진료 기록",
+   "건강 기록",
+   "의무기록",
+   "전자차트"
+  ],
+  "weak": []
+ },
+ "Patent / IP Database": {
+  "strong": [
+   "특허",
+   "상표",
+   "지식재산",
+   "변리사"
+  ],
+  "weak": []
+ },
+ "Q&A Community Platform": {
+  "strong": [
+   "질문 답변",
+   "지식인",
+   "질의응답",
+   "묻고 답하기"
+  ],
+  "weak": []
+ },
+ "Research Lab / University Department": {
+  "strong": [
+   "연구실",
+   "연구소",
+   "대학 학과",
+   "대학교",
+   "대학"
+  ],
+  "weak": []
+ },
+ "Resume / CV Builder": {
+  "strong": [
+   "이력서",
+   "자기소개서",
+   "자소서"
+  ],
+  "weak": []
+ },
+ "Review Platform": {
+  "strong": [],
+  "weak": [
+   "리뷰",
+   "후기",
+   "평점"
+  ]
+ },
+ "RPA / Automation Dashboard": {
+  "strong": [
+   "업무 자동화",
+   "RPA",
+   "매크로",
+   "자동화"
+  ],
+  "weak": []
+ },
+ "Survey / Form Builder": {
+  "strong": [
+   "설문",
+   "설문조사",
+   "신청서 폼",
+   "폼 빌더"
+  ],
+  "weak": []
+ },
+ "Telemedicine Platform": {
+  "strong": [
+   "비대면 진료",
+   "원격 진료",
+   "화상 진료"
+  ],
+  "weak": []
+ },
+ "Testimonial & Social Proof Widget": {
+  "strong": [
+   "고객 후기 위젯",
+   "추천사"
+  ],
+  "weak": []
+ },
+ "Ticketing / Box Office": {
+  "strong": [
+   "티켓",
+   "예매",
+   "공연 예매",
+   "콘서트",
+   "좌석 예매"
+  ],
+  "weak": []
+ },
+ "GIS / Web Map Dashboard": {
+  "strong": [
+   "지도 서비스",
+   "GIS",
+   "공간정보"
+  ],
+  "weak": [
+   "지도"
+  ]
+ },
+ "Earth Observation / Satellite Imagery Viewer": {
+  "strong": [
+   "위성 영상",
+   "위성사진"
+  ],
+  "weak": []
+ }
+}

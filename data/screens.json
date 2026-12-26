@@ -1,0 +1,1797 @@
+[
+ {
+  "id": "dashboard",
+  "shell": "app",
+  "density": 8,
+  "ko": "대시보드",
+  "en": "Dashboard",
+  "aliases": [
+   "대시보드",
+   "통계 화면",
+   "지표 현황",
+   "현황판",
+   "관리자 페이지",
+   "관리자 화면",
+   "어드민",
+   "백오피스",
+   "dashboard",
+   "analytics",
+   "admin",
+   "overview"
+  ],
+  "regions": [
+   "app sidebar",
+   "page title + period filter",
+   "KPI row (3-5)",
+   "primary trend chart",
+   "breakdown chart",
+   "recent items table"
+  ],
+  "components": [
+   "stat tile",
+   "line chart",
+   "bar chart",
+   "data table",
+   "date range picker",
+   "status badge"
+  ],
+  "states": [
+   "loading",
+   "empty",
+   "partial",
+   "stale",
+   "error"
+  ],
+  "do_ko": [
+   "첫 화면에서 '지금 괜찮은가'에 답하는 숫자를 맨 위 왼쪽에 둡니다.",
+   "숫자마다 비교 기준(전일, 목표)과 기준 시각을 함께 적습니다.",
+   "차트를 누르면 그 조건이 걸린 목록으로 이동하게 합니다."
+  ],
+  "dont_ko": [
+   "홍보 페이지처럼 큰 제목과 소개 문구로 첫 화면을 채우지 않습니다.",
+   "의미 없는 도넛 차트로 빈칸을 메우지 않습니다."
+  ],
+  "do_en": [
+   "Put the number that answers 'are we OK right now' at the top left.",
+   "Show a comparison basis and an as-of time with every figure.",
+   "Let a chart open the list filtered to what was clicked."
+  ],
+  "dont_en": [
+   "Do not open with a marketing hero.",
+   "Do not fill space with decorative donut charts."
+  ]
+ },
+ {
+  "id": "monitoring",
+  "shell": "app",
+  "density": 9,
+  "ko": "실시간 관제",
+  "en": "Live monitoring",
+  "aliases": [
+   "실시간 관제",
+   "모니터링",
+   "관제",
+   "설비 상태",
+   "공정 현황",
+   "실시간 현황",
+   "monitoring",
+   "control room",
+   "operations center"
+  ],
+  "regions": [
+   "alarm strip",
+   "equipment status grid",
+   "live trend",
+   "event log",
+   "acknowledge action"
+  ],
+  "components": [
+   "status tile",
+   "alarm list",
+   "sparkline",
+   "event timeline",
+   "acknowledge button"
+  ],
+  "states": [
+   "normal",
+   "warning",
+   "critical",
+   "disconnected",
+   "stale"
+  ],
+  "do_ko": [
+   "상태는 색과 함께 글자나 모양으로도 구분합니다.",
+   "연결이 끊기면 마지막 값을 회색으로 남기고 '마지막 수신 시각'을 보여 줍니다.",
+   "경보는 확인 처리한 사람과 시각을 남깁니다."
+  ],
+  "dont_ko": [
+   "정상 상태를 화려한 초록으로 가득 채우지 않습니다. 이상만 눈에 띄어야 합니다.",
+   "오래된 값을 현재 값처럼 보여 주지 않습니다."
+  ],
+  "do_en": [
+   "Encode status with text or shape as well as colour.",
+   "On disconnect, grey the last value and show when it was received.",
+   "Record who acknowledged an alarm and when."
+  ],
+  "dont_en": [
+   "Do not flood the screen with bright 'normal' green; only exceptions should stand out.",
+   "Do not present stale values as live."
+  ]
+ },
+ {
+  "id": "list-table",
+  "shell": "table",
+  "density": 8,
+  "ko": "목록·표",
+  "en": "List / data table",
+  "aliases": [
+   "목록 화면",
+   "목록",
+   "리스트",
+   "표 화면",
+   "조회 화면",
+   "재고 관리",
+   "고객 관리",
+   "회원 관리",
+   "주문 관리",
+   "list",
+   "data table",
+   "inventory",
+   "records"
+  ],
+  "regions": [
+   "title + primary action",
+   "search and filter bar",
+   "active filter chips",
+   "table",
+   "pagination or load more",
+   "bulk action bar"
+  ],
+  "components": [
+   "search input",
+   "filter select",
+   "data table",
+   "row menu",
+   "checkbox",
+   "pagination"
+  ],
+  "states": [
+   "loading",
+   "empty",
+   "no results",
+   "error",
+   "bulk selected"
+  ],
+  "do_ko": [
+   "글자는 왼쪽, 숫자는 오른쪽으로 맞추고 숫자는 고정폭 숫자를 씁니다.",
+   "'데이터 없음'과 '검색 결과 없음'을 다른 문구와 버튼으로 나눕니다.",
+   "걸린 필터를 칩으로 보여 주고 한 번에 지울 수 있게 합니다."
+  ],
+  "dont_ko": [
+   "모바일에서 표를 그대로 줄이지 않습니다. 핵심 2~3개 항목만 남긴 카드로 바꿉니다.",
+   "행 전체 클릭과 행 안 버튼의 누르는 영역을 겹치지 않습니다."
+  ],
+  "do_en": [
+   "Left-align text, right-align numbers, use tabular figures.",
+   "Separate 'no data yet' from 'no search results' with different copy and actions.",
+   "Show active filters as chips that can be cleared at once."
+  ],
+  "dont_en": [
+   "Do not shrink the table on mobile; switch to cards with 2-3 key fields.",
+   "Do not let row click and in-row buttons fight each other."
+  ]
+ },
+ {
+  "id": "detail",
+  "shell": "app",
+  "density": 6,
+  "ko": "상세",
+  "en": "Detail",
+  "aliases": [
+   "상세 화면",
+   "상세 페이지",
+   "상세",
+   "상품 상세",
+   "제품 상세",
+   "프로필 상세",
+   "detail",
+   "product page",
+   "item page"
+  ],
+  "regions": [
+   "back + title",
+   "key facts",
+   "primary action",
+   "body sections",
+   "history or related items"
+  ],
+  "components": [
+   "description list",
+   "tabs",
+   "image gallery",
+   "sticky action bar",
+   "timeline"
+  ],
+  "states": [
+   "loading",
+   "not found",
+   "no permission",
+   "error"
+  ],
+  "do_ko": [
+   "결정에 필요한 핵심 정보와 주 버튼을 스크롤 없이 보이게 합니다.",
+   "삭제된 항목은 빈 화면 대신 이유와 돌아갈 곳을 보여 줍니다."
+  ],
+  "dont_ko": [
+   "모든 항목을 같은 크기로 늘어놓지 않습니다.",
+   "탭 안에 꼭 봐야 할 경고를 숨기지 않습니다."
+  ],
+  "do_en": [
+   "Keep the deciding facts and the primary action visible without scrolling.",
+   "For a deleted item, explain why and where to go next."
+  ],
+  "dont_en": [
+   "Do not list every field at the same weight.",
+   "Do not hide a must-see warning inside a tab."
+  ]
+ },
+ {
+  "id": "form",
+  "shell": "form",
+  "density": 5,
+  "ko": "입력 폼",
+  "en": "Form",
+  "aliases": [
+   "입력 폼",
+   "입력 화면",
+   "신청서",
+   "등록 화면",
+   "작성 화면",
+   "신청 화면",
+   "문의하기",
+   "form",
+   "application form",
+   "contact form",
+   "data entry",
+   "신청 폼",
+   "신청",
+   "폼"
+  ],
+  "regions": [
+   "title + what you need",
+   "grouped fields",
+   "inline help",
+   "error summary",
+   "submit area"
+  ],
+  "components": [
+   "text field",
+   "select",
+   "radio group",
+   "checkbox",
+   "date picker",
+   "file field",
+   "submit button"
+  ],
+  "states": [
+   "untouched",
+   "focus",
+   "invalid",
+   "submitting",
+   "submitted",
+   "draft saved",
+   "server error"
+  ],
+  "do_ko": [
+   "항목 이름은 입력칸 위에 항상 보이게 둡니다.",
+   "오류는 해당 칸 바로 아래에 원인과 고치는 방법을 적습니다.",
+   "전화번호·사업자번호는 하이픈을 넣든 빼든 받아 줍니다.",
+   "한글 조합 중 Enter가 제출로 이어지지 않게 막습니다."
+  ],
+  "dont_ko": [
+   "안내 문구(placeholder)를 항목 이름 대신 쓰지 않습니다.",
+   "제출 실패 때 입력한 내용을 지우지 않습니다."
+  ],
+  "do_en": [
+   "Keep labels visible above fields.",
+   "Put the cause and the fix right under the field.",
+   "Accept phone and ID numbers with or without separators.",
+   "Ignore Enter while an IME is composing."
+  ],
+  "dont_en": [
+   "Do not use placeholder text as the label.",
+   "Never clear input after a failed submit."
+  ]
+ },
+ {
+  "id": "wizard",
+  "shell": "form",
+  "density": 4,
+  "ko": "단계별 진행",
+  "en": "Multi-step flow",
+  "aliases": [
+   "단계별 입력",
+   "단계별",
+   "마법사",
+   "여러 단계",
+   "견적 신청",
+   "진행 단계",
+   "wizard",
+   "multi-step",
+   "stepper",
+   "step by step"
+  ],
+  "regions": [
+   "progress (n / total)",
+   "one question group",
+   "back / next",
+   "summary before submit"
+  ],
+  "components": [
+   "step indicator",
+   "text field",
+   "choice card",
+   "summary list"
+  ],
+  "states": [
+   "step invalid",
+   "saving",
+   "resumed",
+   "submitted"
+  ],
+  "do_ko": [
+   "지금 몇 단계인지와 남은 단계를 숫자로 보여 줍니다.",
+   "뒤로 가도 입력이 남아 있게 합니다.",
+   "마지막에 전체 내용을 보여 주고 항목별로 고칠 수 있게 합니다."
+  ],
+  "dont_ko": [
+   "단계마다 버튼 위치를 바꾸지 않습니다."
+  ],
+  "do_en": [
+   "Show the current step and the total as numbers.",
+   "Keep answers when going back.",
+   "End with an editable summary."
+  ],
+  "dont_en": [
+   "Do not move the next button between steps."
+  ]
+ },
+ {
+  "id": "settings",
+  "shell": "form",
+  "density": 5,
+  "ko": "설정",
+  "en": "Settings",
+  "aliases": [
+   "설정 화면",
+   "설정",
+   "환경설정",
+   "계정 관리",
+   "settings",
+   "preferences",
+   "account settings"
+  ],
+  "regions": [
+   "category nav",
+   "setting groups",
+   "inline description",
+   "danger zone"
+  ],
+  "components": [
+   "toggle",
+   "select",
+   "list row",
+   "confirm dialog"
+  ],
+  "states": [
+   "saving",
+   "saved",
+   "failed and reverted",
+   "managed by admin"
+  ],
+  "do_ko": [
+   "바꾸면 어떤 일이 생기는지 한 줄로 적습니다.",
+   "바로 저장인지 저장 버튼을 눌러야 하는지 화면 전체에서 하나로 통일합니다.",
+   "계정 삭제 같은 되돌릴 수 없는 항목은 맨 아래에 따로 둡니다."
+  ],
+  "dont_ko": [
+   "저장에 실패했는데 스위치를 켜진 채로 두지 않습니다."
+  ],
+  "do_en": [
+   "State the effect of each setting in one line.",
+   "Use one saving model across the page.",
+   "Isolate irreversible actions at the bottom."
+  ],
+  "dont_en": [
+   "Do not leave a toggle on when saving failed."
+  ]
+ },
+ {
+  "id": "login",
+  "shell": "form",
+  "density": 4,
+  "ko": "로그인",
+  "en": "Sign in",
+  "aliases": [
+   "로그인 화면",
+   "로그인",
+   "비밀번호 찾기",
+   "login",
+   "sign in",
+   "password reset"
+  ],
+  "regions": [
+   "brand",
+   "credential fields or social buttons",
+   "primary action",
+   "recovery links"
+  ],
+  "components": [
+   "text field",
+   "password field with reveal",
+   "social button",
+   "inline alert"
+  ],
+  "states": [
+   "invalid credentials",
+   "locked",
+   "submitting",
+   "session expired"
+  ],
+  "do_ko": [
+   "비밀번호 보기 버튼과 붙여넣기, 자동 완성을 허용합니다.",
+   "로그인 뒤에는 원래 보려던 화면으로 보냅니다.",
+   "카카오·네이버·Apple 버튼은 각 회사의 버튼 규정을 따릅니다."
+  ],
+  "dont_ko": [
+   "아이디와 비밀번호 중 무엇이 틀렸는지 알려 주지 않습니다."
+  ],
+  "do_en": [
+   "Allow reveal, paste and autofill for passwords.",
+   "Return people to the page they wanted.",
+   "Follow each provider's button guidelines."
+  ],
+  "dont_en": [
+   "Do not reveal which credential was wrong."
+  ]
+ },
+ {
+  "id": "signup",
+  "shell": "form",
+  "density": 4,
+  "ko": "회원가입·본인확인",
+  "en": "Sign up / identity check",
+  "aliases": [
+   "회원가입",
+   "가입 화면",
+   "본인인증",
+   "본인확인",
+   "약관 동의",
+   "sign up",
+   "signup",
+   "registration",
+   "verification"
+  ],
+  "regions": [
+   "progress",
+   "consent list",
+   "identity check",
+   "account fields",
+   "done"
+  ],
+  "components": [
+   "checkbox group",
+   "text field",
+   "code input",
+   "timer",
+   "primary button"
+  ],
+  "states": [
+   "required consent missing",
+   "code sent",
+   "code expired",
+   "already registered"
+  ],
+  "do_ko": [
+   "필수 동의와 선택 동의를 나누고, 선택 동의는 꺼진 상태로 시작합니다.",
+   "인증번호 칸은 자동 입력을 지원하고 남은 시간과 다시 받기를 보여 줍니다.",
+   "이미 가입된 사람은 로그인으로 바로 보냅니다."
+  ],
+  "dont_ko": [
+   "필요하지 않은 개인정보를 가입 때 요구하지 않습니다."
+  ],
+  "do_en": [
+   "Separate required from optional consent; optional starts off.",
+   "Support one-time-code autofill, show time left and resend.",
+   "Send existing members straight to sign in."
+  ],
+  "dont_en": [
+   "Do not ask for personal data you do not need yet."
+  ]
+ },
+ {
+  "id": "onboarding",
+  "shell": "mobile",
+  "density": 3,
+  "ko": "첫 사용 안내",
+  "en": "Onboarding",
+  "aliases": [
+   "온보딩",
+   "첫 사용",
+   "시작 안내",
+   "튜토리얼",
+   "onboarding",
+   "welcome",
+   "first run"
+  ],
+  "regions": [
+   "one benefit per step",
+   "visual",
+   "primary action",
+   "skip"
+  ],
+  "components": [
+   "pager dots",
+   "permission primer",
+   "primary button",
+   "skip link"
+  ],
+  "states": [
+   "skipped",
+   "permission denied",
+   "resumed"
+  ],
+  "do_ko": [
+   "설명보다 첫 성공 경험을 먼저 줍니다.",
+   "권한은 필요한 순간에 이유를 먼저 말한 뒤 요청합니다."
+  ],
+  "dont_ko": [
+   "건너뛰기를 숨기지 않습니다."
+  ],
+  "do_en": [
+   "Lead people to a first success before explaining.",
+   "Ask for a permission when it is needed, after saying why."
+  ],
+  "dont_en": [
+   "Do not hide skip."
+  ]
+ },
+ {
+  "id": "home-mobile",
+  "shell": "mobile",
+  "density": 5,
+  "ko": "모바일 홈",
+  "en": "Mobile home",
+  "aliases": [
+   "앱 홈",
+   "모바일 홈",
+   "메인 화면",
+   "홈 화면",
+   "앱 메인",
+   "mobile home",
+   "home screen",
+   "app home"
+  ],
+  "regions": [
+   "status + search",
+   "personal next action",
+   "content sections",
+   "bottom navigation"
+  ],
+  "components": [
+   "bottom navigation",
+   "card",
+   "horizontal rail",
+   "notification badge"
+  ],
+  "states": [
+   "first visit",
+   "loading",
+   "offline",
+   "logged out"
+  ],
+  "do_ko": [
+   "지금 할 일 한 가지를 맨 위에 둡니다.",
+   "하단 탭은 5개 이하로, 아이콘과 글자를 함께 씁니다."
+  ],
+  "dont_ko": [
+   "배너 여러 개로 첫 화면을 채우지 않습니다."
+  ],
+  "do_en": [
+   "Put the single next action first.",
+   "Use at most five bottom tabs, each with icon and label."
+  ],
+  "dont_en": [
+   "Do not fill the first view with banners."
+  ]
+ },
+ {
+  "id": "feed",
+  "shell": "mobile",
+  "density": 5,
+  "ko": "피드",
+  "en": "Feed",
+  "aliases": [
+   "피드",
+   "타임라인",
+   "게시글 목록",
+   "feed",
+   "timeline",
+   "커뮤니티",
+   "게시판"
+  ],
+  "regions": [
+   "composer entry",
+   "post list",
+   "post actions",
+   "new posts pill"
+  ],
+  "components": [
+   "post card",
+   "avatar",
+   "reaction button",
+   "media",
+   "overflow menu"
+  ],
+  "states": [
+   "loading",
+   "empty",
+   "end of list",
+   "post removed",
+   "upload failed"
+  ],
+  "do_ko": [
+   "새 글이 와도 읽던 위치를 지키고 '새 글 보기' 버튼으로 알립니다.",
+   "이미지 자리를 미리 잡아 화면이 밀리지 않게 합니다.",
+   "신고와 차단을 글마다 두 번 안에 닿게 둡니다."
+  ],
+  "dont_ko": [
+   "자동 재생 영상에 소리를 켜지 않습니다."
+  ],
+  "do_en": [
+   "Keep reading position; announce new posts with a pill.",
+   "Reserve media space to avoid layout shift.",
+   "Keep report and block within two taps."
+  ],
+  "dont_en": [
+   "Do not autoplay sound."
+  ]
+ },
+ {
+  "id": "chat",
+  "shell": "chat",
+  "density": 5,
+  "ko": "채팅",
+  "en": "Chat",
+  "aliases": [
+   "채팅 화면",
+   "채팅",
+   "대화방",
+   "메신저",
+   "챗봇",
+   "AI 채팅",
+   "chat",
+   "messaging",
+   "chatbot",
+   "conversation"
+  ],
+  "regions": [
+   "conversation header",
+   "message list",
+   "new message marker",
+   "composer"
+  ],
+  "components": [
+   "message bubble",
+   "typing indicator",
+   "composer",
+   "attachment",
+   "retry"
+  ],
+  "states": [
+   "sending",
+   "failed",
+   "read",
+   "blocked",
+   "streaming answer"
+  ],
+  "do_ko": [
+   "보내기 실패한 말풍선에 다시 보내기를 바로 붙입니다.",
+   "한글 조합 중 Enter로 마지막 글자가 두 번 보내지지 않게 합니다.",
+   "AI 답변은 멈추기, 다시 만들기, 출처를 함께 둡니다."
+  ],
+  "dont_ko": [
+   "키보드가 올라올 때 마지막 말풍선을 가리지 않습니다."
+  ],
+  "do_en": [
+   "Attach retry to the failed bubble.",
+   "Guard Enter during IME composition so nothing is sent twice.",
+   "Give AI answers stop, regenerate and sources."
+  ],
+  "dont_en": [
+   "Do not let the keyboard cover the last message."
+  ]
+ },
+ {
+  "id": "profile",
+  "shell": "mobile",
+  "density": 5,
+  "ko": "프로필",
+  "en": "Profile",
+  "aliases": [
+   "프로필 화면",
+   "프로필",
+   "마이페이지",
+   "내 정보",
+   "profile",
+   "my page"
+  ],
+  "regions": [
+   "identity",
+   "key stats or status",
+   "own content",
+   "account links"
+  ],
+  "components": [
+   "avatar",
+   "list row",
+   "edit button",
+   "badge"
+  ],
+  "states": [
+   "own",
+   "other person",
+   "private",
+   "incomplete"
+  ],
+  "do_ko": [
+   "남에게 보이는 모습과 나만 보는 정보를 구분해 줍니다.",
+   "이름이 길거나 사진이 없을 때의 모양을 정해 둡니다."
+  ],
+  "dont_ko": [
+   "로그아웃과 탈퇴를 나란히 두지 않습니다."
+  ],
+  "do_en": [
+   "Separate what others see from what only I see.",
+   "Define long-name and no-photo cases."
+  ],
+  "dont_en": [
+   "Do not place log out next to delete account."
+  ]
+ },
+ {
+  "id": "search-results",
+  "shell": "page",
+  "density": 6,
+  "ko": "검색 결과",
+  "en": "Search results",
+  "aliases": [
+   "검색 결과",
+   "검색 화면",
+   "찾기 화면",
+   "search results",
+   "search page",
+   "조회 페이지",
+   "조회"
+  ],
+  "regions": [
+   "search box with query",
+   "filters",
+   "result count + sort",
+   "result list",
+   "suggestions"
+  ],
+  "components": [
+   "search input",
+   "filter sheet",
+   "result card",
+   "highlight",
+   "sort select"
+  ],
+  "states": [
+   "typing",
+   "loading",
+   "no results",
+   "typo corrected",
+   "error"
+  ],
+  "do_ko": [
+   "검색어를 입력칸에 남겨 바로 고칠 수 있게 합니다.",
+   "결과가 없으면 비슷한 검색어와 필터 지우기를 보여 줍니다.",
+   "초성 검색과 띄어쓰기 차이를 허용합니다."
+  ],
+  "dont_ko": [
+   "정렬과 필터를 바꿀 때마다 맨 위로 되돌리지 않습니다."
+  ],
+  "do_en": [
+   "Keep the query editable in the box.",
+   "On no results, offer close terms and clear filters.",
+   "Tolerate spacing and spelling differences."
+  ],
+  "dont_en": [
+   "Do not lose scroll position on every sort change."
+  ]
+ },
+ {
+  "id": "catalog",
+  "shell": "page",
+  "density": 5,
+  "ko": "상품 목록",
+  "en": "Product listing",
+  "aliases": [
+   "상품 목록",
+   "상품 리스트",
+   "카탈로그",
+   "쇼핑몰 메인",
+   "매물 목록",
+   "product listing",
+   "catalog",
+   "product grid"
+  ],
+  "regions": [
+   "category + count",
+   "filters",
+   "product grid",
+   "recently viewed"
+  ],
+  "components": [
+   "product card",
+   "price",
+   "filter chips",
+   "wishlist button",
+   "sold-out label"
+  ],
+  "states": [
+   "loading",
+   "sold out",
+   "no results",
+   "price changed"
+  ],
+  "do_ko": [
+   "가격은 12,000원처럼 쉼표와 '원'을 붙이고, 할인은 원래 가격과 함께 보여 줍니다.",
+   "품절 상품은 흐리게만 하지 말고 '품절'이라고 적습니다."
+  ],
+  "dont_ko": [
+   "카드마다 이미지 비율을 다르게 두지 않습니다."
+  ],
+  "do_en": [
+   "Format prices for the locale and show the original with any discount.",
+   "Label sold-out items in words, not only by fading."
+  ],
+  "dont_en": [
+   "Do not mix image ratios across cards."
+  ]
+ },
+ {
+  "id": "cart",
+  "shell": "page",
+  "density": 5,
+  "ko": "장바구니",
+  "en": "Cart",
+  "aliases": [
+   "장바구니",
+   "cart",
+   "basket"
+  ],
+  "regions": [
+   "item list",
+   "quantity and options",
+   "cost breakdown",
+   "checkout action"
+  ],
+  "components": [
+   "line item",
+   "quantity stepper",
+   "price summary",
+   "undo toast"
+  ],
+  "states": [
+   "empty",
+   "item unavailable",
+   "price changed",
+   "minimum not met"
+  ],
+  "do_ko": [
+   "배송비와 최종 금액을 결제 전에 보여 줍니다.",
+   "삭제하면 되돌리기를 줍니다."
+  ],
+  "dont_ko": [
+   "품절된 상품을 말없이 빼지 않습니다."
+  ],
+  "do_en": [
+   "Show delivery cost and the final total before checkout.",
+   "Offer undo after removal."
+  ],
+  "dont_en": [
+   "Do not silently drop unavailable items."
+  ]
+ },
+ {
+  "id": "checkout",
+  "shell": "form",
+  "density": 4,
+  "ko": "결제",
+  "en": "Checkout",
+  "aliases": [
+   "결제 화면",
+   "결제",
+   "주문서",
+   "주문 화면",
+   "checkout",
+   "payment"
+  ],
+  "regions": [
+   "order summary",
+   "delivery or contact",
+   "payment method",
+   "agreement",
+   "pay button with amount"
+  ],
+  "components": [
+   "radio card",
+   "address search",
+   "price summary",
+   "pay button"
+  ],
+  "states": [
+   "processing",
+   "declined",
+   "timeout unknown",
+   "paid"
+  ],
+  "do_ko": [
+   "결제 버튼에 금액을 적습니다(예: 12,000원 결제하기).",
+   "누른 뒤에는 버튼을 잠가 두 번 결제되지 않게 합니다.",
+   "결과를 모를 때는 '확인 중'으로 두고 다시 결제하라고 하지 않습니다."
+  ],
+  "dont_ko": [
+   "결제 직전에 새 비용을 추가로 드러내지 않습니다."
+  ],
+  "do_en": [
+   "Put the amount on the pay button.",
+   "Lock the button after press to prevent double payment.",
+   "When the result is unknown, say it is being checked; do not suggest paying again."
+  ],
+  "dont_en": [
+   "Do not reveal new costs at the last step."
+  ]
+ },
+ {
+  "id": "booking",
+  "shell": "form",
+  "density": 5,
+  "ko": "예약",
+  "en": "Booking",
+  "aliases": [
+   "예약 화면",
+   "예약",
+   "진료 예약",
+   "예약하기",
+   "booking",
+   "appointment",
+   "reservation"
+  ],
+  "regions": [
+   "service or person",
+   "date",
+   "time slots",
+   "contact",
+   "confirmation"
+  ],
+  "components": [
+   "calendar",
+   "time slot button",
+   "summary card",
+   "primary button"
+  ],
+  "states": [
+   "fully booked",
+   "slot just taken",
+   "held",
+   "confirmed",
+   "cancelled"
+  ],
+  "do_ko": [
+   "마감된 시간은 숨기지 말고 '마감'으로 보여 줍니다.",
+   "날짜는 12월 26일(토)처럼 요일까지 적습니다.",
+   "취소·변경 기한을 확정 전에 알립니다."
+  ],
+  "dont_ko": [
+   "방금 찬 시간을 고른 사람을 처음 단계로 돌려보내지 않습니다."
+  ],
+  "do_en": [
+   "Show full slots as full instead of hiding them.",
+   "Include the weekday in dates.",
+   "State the change and cancel deadline before confirming."
+  ],
+  "dont_en": [
+   "Do not send people back to step one when a slot was just taken."
+  ]
+ },
+ {
+  "id": "calendar",
+  "shell": "app",
+  "density": 7,
+  "ko": "일정·달력",
+  "en": "Calendar",
+  "aliases": [
+   "캘린더 화면",
+   "캘린더",
+   "달력",
+   "일정 화면",
+   "일정",
+   "스케줄",
+   "calendar",
+   "schedule"
+  ],
+  "regions": [
+   "month / week switch",
+   "today marker",
+   "event grid",
+   "selected day agenda"
+  ],
+  "components": [
+   "calendar grid",
+   "event chip",
+   "view switch",
+   "event dialog"
+  ],
+  "states": [
+   "no events",
+   "overlapping",
+   "all-day",
+   "read only"
+  ],
+  "do_ko": [
+   "오늘과 선택한 날을 다른 모양으로 구분합니다.",
+   "모바일에서는 달력 아래에 그날 목록을 붙입니다."
+  ],
+  "dont_ko": [
+   "일정 종류를 색으로만 구분하지 않습니다."
+  ],
+  "do_en": [
+   "Mark today and the selected day differently.",
+   "On mobile, put the day's agenda under the grid."
+  ],
+  "dont_en": [
+   "Do not distinguish event types by colour alone."
+  ]
+ },
+ {
+  "id": "map",
+  "shell": "map",
+  "density": 6,
+  "ko": "지도",
+  "en": "Map",
+  "aliases": [
+   "지도 화면",
+   "지도",
+   "매장 찾기",
+   "주변 찾기",
+   "위치 찾기",
+   "map",
+   "store locator",
+   "nearby"
+  ],
+  "regions": [
+   "map",
+   "search",
+   "result sheet or side list",
+   "my location"
+  ],
+  "components": [
+   "marker",
+   "cluster",
+   "bottom sheet",
+   "filter chips"
+  ],
+  "states": [
+   "location denied",
+   "no places",
+   "loading area",
+   "offline"
+  ],
+  "do_ko": [
+   "지도와 목록이 같은 결과를 보여 주고 서로 연결되게 합니다.",
+   "위치 권한이 없어도 지역 검색으로 쓸 수 있게 합니다."
+  ],
+  "dont_ko": [
+   "지도를 움직일 때마다 자동으로 다시 찾지 않습니다. '이 지역 다시 찾기'를 줍니다."
+  ],
+  "do_en": [
+   "Keep the map and the list in sync.",
+   "Work without location permission through area search."
+  ],
+  "dont_en": [
+   "Do not refetch on every pan; offer 'search this area'."
+  ]
+ },
+ {
+  "id": "media",
+  "shell": "mobile",
+  "density": 4,
+  "ko": "재생 화면",
+  "en": "Media player",
+  "aliases": [
+   "재생 화면",
+   "플레이어",
+   "영상 재생",
+   "음악 재생",
+   "player",
+   "video player",
+   "music player"
+  ],
+  "regions": [
+   "media",
+   "progress",
+   "controls",
+   "queue or related"
+  ],
+  "components": [
+   "scrubber",
+   "play button",
+   "caption toggle",
+   "speed menu"
+  ],
+  "states": [
+   "buffering",
+   "ended",
+   "unavailable",
+   "background"
+  ],
+  "do_ko": [
+   "자막, 재생 속도, 이어 보기를 기본으로 둡니다.",
+   "조작 버튼이 사라져도 화면을 누르면 바로 나타나게 합니다."
+  ],
+  "dont_ko": [
+   "버퍼링 중에 조작 버튼을 막지 않습니다."
+  ],
+  "do_en": [
+   "Ship captions, speed and resume by default.",
+   "Bring hidden controls back on one tap."
+  ],
+  "dont_en": [
+   "Do not block controls while buffering."
+  ]
+ },
+ {
+  "id": "notifications",
+  "shell": "mobile",
+  "density": 6,
+  "ko": "알림함",
+  "en": "Notifications",
+  "aliases": [
+   "알림함",
+   "알림 화면",
+   "알림 목록",
+   "notifications",
+   "inbox"
+  ],
+  "regions": [
+   "unread filter",
+   "grouped list",
+   "mark all read",
+   "settings link"
+  ],
+  "components": [
+   "list row",
+   "unread dot",
+   "time label",
+   "swipe action"
+  ],
+  "states": [
+   "empty",
+   "all read",
+   "target removed",
+   "push off"
+  ],
+  "do_ko": [
+   "알림을 누르면 관련 내용의 정확한 위치로 이동합니다.",
+   "며칠 지난 알림은 날짜로 묶습니다."
+  ],
+  "dont_ko": [
+   "광고 알림을 중요한 알림과 섞지 않습니다."
+  ],
+  "do_en": [
+   "Deep link to the exact item.",
+   "Group older items by date."
+  ],
+  "dont_en": [
+   "Do not mix promotions with important alerts."
+  ]
+ },
+ {
+  "id": "report",
+  "shell": "page",
+  "density": 5,
+  "ko": "결과·보고서",
+  "en": "Result / report",
+  "aliases": [
+   "결과 화면",
+   "측정 결과",
+   "검사 결과",
+   "결과 페이지",
+   "보고서",
+   "리포트",
+   "report",
+   "result",
+   "results screen"
+  ],
+  "regions": [
+   "overall verdict",
+   "key measures vs normal range",
+   "trend since last time",
+   "explanation",
+   "next steps",
+   "print / share"
+  ],
+  "components": [
+   "score summary",
+   "range bar",
+   "trend chart",
+   "explanation block",
+   "print button"
+  ],
+  "states": [
+   "calculating",
+   "partial result",
+   "out of range",
+   "first visit",
+   "print failed"
+  ],
+  "do_ko": [
+   "숫자만 두지 말고 정상 범위와 뜻을 함께 보여 줍니다.",
+   "나쁜 결과일수록 차분한 말로 쓰고 다음에 할 일을 붙입니다.",
+   "인쇄했을 때 흑백으로도 읽히게 합니다."
+  ],
+  "dont_ko": [
+   "측정하지 못한 항목을 0이나 정상으로 보여 주지 않습니다."
+  ],
+  "do_en": [
+   "Show the normal range and meaning next to each number.",
+   "The worse the result, the calmer the wording, with a next step.",
+   "Stay readable in black and white print."
+  ],
+  "dont_en": [
+   "Never show an unmeasured item as zero or normal."
+  ]
+ },
+ {
+  "id": "kiosk-idle",
+  "shell": "kiosk",
+  "density": 2,
+  "ko": "키오스크 대기",
+  "en": "Kiosk idle",
+  "aliases": [
+   "대기 화면",
+   "키오스크 대기",
+   "대기화면",
+   "시작 화면",
+   "attract screen",
+   "idle screen",
+   "kiosk start"
+  ],
+  "regions": [
+   "full-screen visual",
+   "one start action",
+   "language and accessibility",
+   "notice"
+  ],
+  "components": [
+   "start button",
+   "language switch",
+   "large-text toggle"
+  ],
+  "states": [
+   "idle",
+   "waking",
+   "out of service",
+   "printer empty"
+  ],
+  "do_ko": [
+   "화면 어디를 눌러도 시작되게 합니다.",
+   "멀리서 보이는 한 문장만 둡니다.",
+   "고장이나 점검 중이면 대신할 방법을 안내합니다."
+  ],
+  "dont_ko": [
+   "같은 화면을 멈춘 채 오래 두지 않습니다(번인)."
+  ],
+  "do_en": [
+   "Start on a tap anywhere.",
+   "Use one sentence readable from afar.",
+   "When out of service, say what to do instead."
+  ],
+  "dont_en": [
+   "Do not leave a static image for hours (burn-in)."
+  ]
+ },
+ {
+  "id": "kiosk-step",
+  "shell": "kiosk",
+  "density": 3,
+  "ko": "키오스크 진행",
+  "en": "Kiosk step",
+  "aliases": [
+   "키오스크",
+   "무인 단말기",
+   "무인주문기",
+   "테이블오더",
+   "터치스크린",
+   "kiosk",
+   "self-service terminal",
+   "touch screen"
+  ],
+  "regions": [
+   "step title",
+   "2-6 large choices",
+   "current selection",
+   "back / next",
+   "time left"
+  ],
+  "components": [
+   "choice card",
+   "on-screen keypad",
+   "progress steps",
+   "timeout dialog"
+  ],
+  "states": [
+   "waiting for touch",
+   "no response",
+   "going home soon",
+   "cancelled"
+  ],
+  "do_ko": [
+   "한 화면에 질문 하나만 두고 선택지는 6개 이하로 합니다.",
+   "버튼은 최소 80px, 주요 버튼은 손이 닿는 아래쪽에 둡니다.",
+   "응답이 없으면 남은 시간을 보여 주고 '계속하기'를 준 뒤 처음으로 돌아갑니다.",
+   "처음으로 돌아갈 때 앞사람의 개인정보를 모두 지웁니다."
+  ],
+  "dont_ko": [
+   "마우스를 올려야 보이는 것, 길게 누르기, 두 손가락 동작을 쓰지 않습니다."
+  ],
+  "do_en": [
+   "One question per screen, at most six choices.",
+   "Buttons at least 80px; primary actions within reach at the bottom.",
+   "On inactivity show a countdown with 'continue', then reset.",
+   "Erase the previous person's data on reset."
+  ],
+  "dont_en": [
+   "No hover, long press or two-finger gestures."
+  ]
+ },
+ {
+  "id": "kiosk-measure",
+  "shell": "kiosk",
+  "density": 2,
+  "ko": "키오스크 측정·처리 중",
+  "en": "Kiosk measuring",
+  "aliases": [
+   "측정 화면",
+   "측정 중",
+   "측정 안내",
+   "검사 진행",
+   "측정",
+   "measuring",
+   "in progress",
+   "scan in progress"
+  ],
+  "regions": [
+   "posture illustration",
+   "live guidance",
+   "progress with time left",
+   "stop"
+  ],
+  "components": [
+   "illustration",
+   "progress ring",
+   "guidance text",
+   "stop button"
+  ],
+  "states": [
+   "getting ready",
+   "measuring",
+   "moved, retry",
+   "sensor error",
+   "done"
+  ],
+  "do_ko": [
+   "남은 시간이나 진행 정도를 실제 값으로 보여 줍니다.",
+   "자세가 어긋나면 무엇을 어떻게 고칠지 그림과 글로 바로 알려 줍니다.",
+   "측정이 끝나기 전에는 '끝났어요'를 띄우지 않습니다."
+  ],
+  "dont_ko": [
+   "장비가 응답하지 않는데 진행 막대만 움직이지 않습니다."
+  ],
+  "do_en": [
+   "Show real progress or time left.",
+   "If posture is off, show the correction in picture and words at once.",
+   "Do not say 'done' before the measurement is done."
+  ],
+  "dont_en": [
+   "Do not animate progress while the device is not responding."
+  ]
+ },
+ {
+  "id": "upload",
+  "shell": "form",
+  "density": 5,
+  "ko": "파일 올리기",
+  "en": "File upload",
+  "aliases": [
+   "파일 업로드",
+   "파일 올리기",
+   "사진 올리기",
+   "업로드 화면",
+   "file upload",
+   "import"
+  ],
+  "regions": [
+   "rules (type, size)",
+   "drop area + button",
+   "file list with progress",
+   "next action"
+  ],
+  "components": [
+   "drop zone",
+   "file row",
+   "progress bar",
+   "retry button"
+  ],
+  "states": [
+   "dragging",
+   "uploading",
+   "too large",
+   "wrong type",
+   "failed",
+   "done"
+  ],
+  "do_ko": [
+   "올리기 전에 형식과 용량을 알려 줍니다.",
+   "여러 파일 중 하나가 실패해도 나머지는 계속하고 실패한 것만 다시 올리게 합니다."
+  ],
+  "dont_ko": [
+   "끌어다 놓기만 되게 하지 않습니다. 버튼을 함께 둡니다."
+  ],
+  "do_en": [
+   "State type and size limits up front.",
+   "Continue with other files when one fails; retry only that one."
+  ],
+  "dont_en": [
+   "Do not offer drag and drop without a button."
+  ]
+ },
+ {
+  "id": "editor",
+  "shell": "app",
+  "density": 7,
+  "ko": "편집기",
+  "en": "Editor",
+  "aliases": [
+   "편집 화면",
+   "편집기",
+   "에디터",
+   "글쓰기 화면",
+   "작업 화면",
+   "editor",
+   "canvas",
+   "workspace"
+  ],
+  "regions": [
+   "document title + save state",
+   "toolbar",
+   "canvas",
+   "properties panel"
+  ],
+  "components": [
+   "toolbar button",
+   "panel",
+   "undo / redo",
+   "shortcut help"
+  ],
+  "states": [
+   "saved",
+   "saving",
+   "offline edits",
+   "conflict",
+   "read only"
+  ],
+  "do_ko": [
+   "저장 상태를 늘 보이게 하고 되돌리기를 넉넉히 줍니다.",
+   "도구 단추에는 이름과 단축키를 붙입니다."
+  ],
+  "dont_ko": [
+   "다른 사람이 고친 내용을 말없이 덮어쓰지 않습니다."
+  ],
+  "do_en": [
+   "Always show save state and give generous undo.",
+   "Label tools with name and shortcut."
+  ],
+  "dont_en": [
+   "Do not silently overwrite someone else's change."
+  ]
+ },
+ {
+  "id": "compare",
+  "shell": "table",
+  "density": 7,
+  "ko": "비교",
+  "en": "Comparison",
+  "aliases": [
+   "비교 화면",
+   "비교표",
+   "제품 비교",
+   "comparison",
+   "compare"
+  ],
+  "regions": [
+   "sticky item headers",
+   "difference toggle",
+   "attribute rows",
+   "choose action"
+  ],
+  "components": [
+   "comparison table",
+   "sticky header",
+   "difference highlight"
+  ],
+  "states": [
+   "one item only",
+   "missing value",
+   "too many items"
+  ],
+  "do_ko": [
+   "다른 점만 보기를 줍니다.",
+   "값이 없으면 빈칸 대신 '정보 없음'이라고 적습니다."
+  ],
+  "dont_ko": [
+   "모바일에서 4개 이상을 한꺼번에 늘어놓지 않습니다."
+  ],
+  "do_en": [
+   "Offer 'differences only'.",
+   "Write 'not available' instead of leaving blanks."
+  ],
+  "dont_en": [
+   "Do not show four or more columns on mobile."
+  ]
+ },
+ {
+  "id": "article",
+  "shell": "page",
+  "density": 3,
+  "ko": "글 읽기",
+  "en": "Article",
+  "aliases": [
+   "글 읽기",
+   "본문 화면",
+   "기사",
+   "블로그 글",
+   "게시글 상세",
+   "article",
+   "blog post",
+   "reading page"
+  ],
+  "regions": [
+   "title + meta",
+   "body",
+   "contents",
+   "related"
+  ],
+  "components": [
+   "prose",
+   "figure",
+   "table of contents",
+   "share"
+  ],
+  "states": [
+   "loading",
+   "removed",
+   "members only"
+  ],
+  "do_ko": [
+   "본문 한 줄은 한글 35~45자 안팎으로 맞춥니다.",
+   "본문 줄간격은 1.7 안팎으로 둡니다."
+  ],
+  "dont_ko": [
+   "본문을 회색으로 흐리게 만들지 않습니다."
+  ],
+  "do_en": [
+   "Keep lines around 60-75 characters.",
+   "Use generous body line height."
+  ],
+  "dont_en": [
+   "Do not grey out body text."
+  ]
+ },
+ {
+  "id": "docs",
+  "shell": "app",
+  "density": 6,
+  "ko": "도움말·문서",
+  "en": "Documentation",
+  "aliases": [
+   "도움말 화면",
+   "문서 화면",
+   "개발 문서",
+   "매뉴얼",
+   "고객센터",
+   "documentation",
+   "docs",
+   "help center"
+  ],
+  "regions": [
+   "search",
+   "section nav",
+   "content",
+   "on-page contents",
+   "was this helpful"
+  ],
+  "components": [
+   "sidebar tree",
+   "code block with copy",
+   "callout",
+   "breadcrumb"
+  ],
+  "states": [
+   "no results",
+   "outdated version",
+   "copied"
+  ],
+  "do_ko": [
+   "검색을 맨 앞에 둡니다.",
+   "명령과 코드에는 복사 버튼을 붙입니다."
+  ],
+  "dont_ko": [
+   "옛 버전 문서를 표시 없이 보여 주지 않습니다."
+  ],
+  "do_en": [
+   "Lead with search.",
+   "Add copy to commands and code."
+  ],
+  "dont_en": [
+   "Do not show old versions without a notice."
+  ]
+ },
+ {
+  "id": "pricing",
+  "shell": "page",
+  "density": 4,
+  "ko": "요금제",
+  "en": "Pricing",
+  "aliases": [
+   "요금제",
+   "가격 페이지",
+   "요금 안내",
+   "pricing",
+   "plans"
+  ],
+  "regions": [
+   "billing switch",
+   "plan cards",
+   "full comparison",
+   "questions"
+  ],
+  "components": [
+   "plan card",
+   "toggle",
+   "comparison table",
+   "accordion"
+  ],
+  "states": [
+   "current plan",
+   "upgrade",
+   "sold out"
+  ],
+  "do_ko": [
+   "부가세 포함 여부와 결제 주기를 가격 옆에 적습니다.",
+   "추천 요금제는 이유를 한 줄로 밝힙니다."
+  ],
+  "dont_ko": [
+   "해지 방법을 숨기지 않습니다."
+  ],
+  "do_en": [
+   "State tax and billing period next to the price.",
+   "Say why a plan is recommended."
+  ],
+  "dont_en": [
+   "Do not hide how to cancel."
+  ]
+ },
+ {
+  "id": "landing",
+  "shell": "page",
+  "density": 3,
+  "ko": "소개·홍보 페이지",
+  "en": "Landing page",
+  "aliases": [
+   "랜딩페이지",
+   "랜딩 페이지",
+   "홍보 페이지",
+   "소개 페이지",
+   "홈페이지",
+   "회사 소개",
+   "landing page",
+   "marketing site",
+   "homepage"
+  ],
+  "regions": [
+   "promise + proof + action",
+   "how it works",
+   "evidence",
+   "questions",
+   "final action"
+  ],
+  "components": [
+   "hero",
+   "feature row",
+   "testimonial",
+   "accordion",
+   "footer"
+  ],
+  "states": [
+   "form submitted",
+   "form failed"
+  ],
+  "do_ko": [
+   "첫 화면에 무엇을, 누구에게, 왜 좋은지와 버튼 하나를 둡니다.",
+   "실제 화면, 사진, 숫자로 증명합니다.",
+   "사업자 정보와 연락처를 맨 아래에 둡니다."
+  ],
+  "dont_ko": [
+   "보라색 그라데이션과 똑같은 카드 3개로 채우지 않습니다.",
+   "확인되지 않은 후기나 숫자를 만들지 않습니다."
+  ],
+  "do_en": [
+   "First view: what, for whom, why, and one action.",
+   "Prove it with real screens, photos and numbers.",
+   "Put company and contact details in the footer."
+  ],
+  "dont_en": [
+   "Do not fall back to a purple gradient and three equal cards.",
+   "Never invent testimonials or figures."
+  ]
+ },
+ {
+  "id": "error-page",
+  "shell": "page",
+  "density": 3,
+  "ko": "오류·점검 화면",
+  "en": "Error / maintenance",
+  "aliases": [
+   "오류 화면",
+   "에러 화면",
+   "점검 화면",
+   "404",
+   "error page",
+   "maintenance"
+  ],
+  "regions": [
+   "what happened",
+   "what to do",
+   "way back",
+   "support reference"
+  ],
+  "components": [
+   "message",
+   "primary button",
+   "support link"
+  ],
+  "states": [
+   "not found",
+   "server error",
+   "maintenance",
+   "no permission"
+  ],
+  "do_ko": [
+   "원인과 다음 행동을 쉬운 말로 적고, 점검이면 끝나는 시각을 알립니다."
+  ],
+  "dont_ko": [
+   "오류 번호만 보여 주지 않습니다."
+  ],
+  "do_en": [
+   "Say what happened and what to do; for maintenance, say when it ends."
+  ],
+  "dont_en": [
+   "Do not show only an error code."
+  ]
+ }
+]
